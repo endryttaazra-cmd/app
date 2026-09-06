@@ -1,0 +1,195 @@
+{
+  "project_title": "Ancient ODCB Heritage Sites of Semarang - SMA N 5 Semarang Class X-8 Academic Competition Showcase",
+  "archetype": "ORGANIC & EARTHY - INDONESIAN ROYAL HERITAGE PARCHMENT",
+  "app_type": "hybrid_fullstack",
+  "theme": "Light Warm Parchment Base (#F8F4EB) with Royal Deep Maroon (#7A1C1C / #800020) & Antique Gold (#D4AF37 / #C5A059) accents",
+  "typography": {
+    "font_family_pairing": "Cinzel / Playfair Display (Headings) + Plus Jakarta Sans / Inter (Body) + JetBrains Mono (Coordinates & Badges)",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap",
+    "hierarchy": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#4A0E0E] font-serif",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-bold text-[#5B1212] font-serif tracking-tight",
+      "h3_card_title": "text-xl sm:text-2xl font-bold text-[#2C1810] font-serif",
+      "subtitle": "text-base sm:text-lg text-[#5A4A42] leading-relaxed",
+      "body": "text-sm sm:text-base text-[#3E322B] leading-relaxed",
+      "caption_mono": "font-mono text-xs sm:text-sm tracking-wider uppercase text-[#7A1C1C]"
+    }
+  },
+  "colors": {
+    "background": {
+      "primary_parchment": "#F9F5EC",
+      "secondary_paper": "#F2ECE0",
+      "card_surface": "#FFFDF9",
+      "overlay_backdrop": "rgba(44, 24, 16, 0.75)",
+      "dark_accent_bg": "#2C1212"
+    },
+    "text": {
+      "primary_ink": "#2C1810",
+      "heading_maroon": "#5B1212",
+      "body_muted": "#5A4A42",
+      "gold_text": "#8C6D1F",
+      "light_parchment": "#FDFBF7"
+    },
+    "brand_accents": {
+      "royal_maroon": "#7A1C1C",
+      "royal_maroon_hover": "#5C1313",
+      "royal_maroon_light": "#F5E8E8",
+      "antique_gold": "#C5A059",
+      "antique_gold_bright": "#D4AF37",
+      "antique_gold_glow": "rgba(212, 175, 55, 0.35)",
+      "border_gold_subtle": "rgba(197, 160, 89, 0.3)"
+    },
+    "odcb_type_badges": {
+      "candi_temple": { "bg": "#7A1C1C", "text": "#FFFFFF", "border": "#D4AF37" },
+      "situs_archaeological": { "bg": "#8C6D1F", "text": "#FFFFFF", "border": "#F2ECE0" },
+      "petirtaan_sacred_spring": { "bg": "#1F5F5B", "text": "#FFFFFF", "border": "#A3E0DC" },
+      "prasasti_inscription": { "bg": "#4A3B32", "text": "#FFFFFF", "border": "#C5A059" }
+    }
+  },
+  "visual_enhancers": {
+    "borders": {
+      "parchment_gold_stroke": "border border-[#C5A059]/40 shadow-[0_4px_20px_rgba(122,28,28,0.06)]",
+      "royal_card_border": "border-2 border-[#7A1C1C]/20 hover:border-[#C5A059] transition-all duration-300",
+      "inner_glow_gold": "shadow-[inset_0_1px_1px_rgba(212,175,55,0.4)]"
+    },
+    "glassmorphism": {
+      "header": "backdrop-blur-md bg-[#F9F5EC]/85 border-b border-[#C5A059]/30 shadow-sm",
+      "drawer": "backdrop-blur-xl bg-[#FFFDF9]/95 border-l border-[#C5A059]/40"
+    },
+    "batik_pattern_overlay": "repeating-linear-gradient(45deg, rgba(197,160,89,0.03) 0px, rgba(197,160,89,0.03) 2px, transparent 2px, transparent 8px)"
+  },
+  "interactive_map_leaflet": {
+    "center_coords": [-7.02, 110.42],
+    "default_zoom": 11,
+    "tile_layer": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+    "attribution": "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> &copy; <a href='https://carto.com/attributions'>CARTO</a>",
+    "custom_pin_styles": {
+      "default_pin": "Deep Maroon marker with Gold pulse ring animation",
+      "active_pin": "Bright Antique Gold pulsing marker with glowing icon",
+      "pulse_animation_css": "animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"
+    }
+  },
+  "audio_sfx_system": {
+    "mute_unmute_toggle": "Header top-right control with animated soundwave indicator",
+    "web_audio_synthesis_fallback": "If audio files are unavailable, generate soft musical chime & click using Web Audio API AudioContext",
+    "sfx_triggers": {
+      "pin_click": "Gamelan chime sound (frequency 587.33Hz / D5 decaying chime)",
+      "card_hover": "Soft parchment slide sound",
+      "filter_select": "Subtle wooden percussion click"
+    }
+  },
+  "image_urls": {
+    "hero_and_sites": [
+      {
+        "url": "https://images.unsplash.com/photo-1715704170964-fbd0a6ff3e2a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxhbmNpZW50JTIwdGVtcGxlJTIwaW5kb25lc2lhJTIwc2VtYXJhbmclMjBoZXJpdGFnZXxlbnwwfHx8fDE3ODg2NzI5NDZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Ancient Javanese Temple Stone Gate (Situs Candi Gedong Songo / Candi Tugu Semarang region)",
+        "used_for": "Site 1 / Hero Background"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwyfHxhbmNpZW50JTIwdGVtcGxlJTIwaW5kb25lc2lhJTIwc2VtYXJhbmclMjBoZXJpdGFnZXxlbnwwfHx8fDE3ODg2NzI5NDZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Stone Temple Structure in Javanese landscape",
+        "used_for": "Candi Duduhan / Candi Bubrah Semarang"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxpbmRvbmVzaWElMjBoaXN0b3JpY2FsJTIwc2l0ZSUyMHN0b25lJTIwc2N1bHB0dXJlfGVufDB8fHx8MTc4ODY3Mjk0N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Ancient Kala Head Stone Carving from 8th Century Mataram Kuno",
+        "used_for": "Situs Prasasti Sojomerto & Sculptures"
+      },
+      {
+        "url": "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Detail Stone Bas-relief of Mythological Figures",
+        "used_for": "Candi Tugu Heritage Site"
+      },
+      {
+        "url": "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Ancient Stone Architecture & Stupa details",
+        "used_for": "Situs Petirtaan Derekan / Ngempon"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHw0fHxpbmRvbmVzaWElMjBoaXN0b3JpY2FsJTIwc2l0ZSUyMHN0b25lJTIwc2N1bHB0dXJlfGVufDB8fHx8MTc4ODY3Mjk0N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Historical Temple Complex Ruins under Sky",
+        "used_for": "Situs Batur Temple Complex"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1625639385016-1c2eca2af763?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHszfHxhbmNpZW50JTIwdGVtcGxlJTIwaW5kb25lc2lhJTIwc2VtYXJhbmclMjBoZXJpdGFnZXxlbnwwfHx8fDE3ODg2NzI5NDZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Heritage Architecture Semarang",
+        "used_for": "Kota Lama & Semarang Archaeological Reserve"
+      }
+    ],
+    "team_members": [
+      {
+        "name": "Bimantara Arya K.",
+        "role": "Team Leader & Archaeological Researcher",
+        "age": 16,
+        "photo": "https://images.unsplash.com/photo-1624731557197-9c76e46ef18b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxpbmRvbmVzaWFuJTIwc3R1ZGVudCUyMHRlYW0lMjBwb3J0cmFpdCUyMGhpZ2glMjBzY2hvb2x8ZW58MHx8fHwxNzg4NjcyOTQ2fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "name": "Anindya Putri Maharani",
+        "role": "Historical Content Specialist & GIS Mapper",
+        "age": 16,
+        "photo": "https://images.unsplash.com/photo-1618371947323-9f885ca22e81?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHw0fHxpbmRvbmVzaWFuJTIwc3R1ZGVudCUyMHRlYW0lMjBwb3J0cmFpdCUyMGhpZ2glMjBzY2hvb2x8ZW58MHx8fHwxNzg4NjcyOTQ2fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "name": "Raditya Faiz Nugroho",
+        "role": "Full-Stack Developer & Transport Route Integrator",
+        "age": 15,
+        "photo": "https://images.unsplash.com/photo-1594923544727-8794d5914331?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwxfHxpbmRvbmVzaWFuJTIwc3R1ZGVudCUyMHRlYW0lMjBwb3J0cmFpdCUyMGhpZ2glMjBzY2hvb2x8ZW58MHx8fHwxNzg4NjcyOTQ2fDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "name": "Nabila Sekar Kirana",
+        "role": "UI/UX Designer & Media Curator",
+        "age": 16,
+        "photo": "https://images.unsplash.com/photo-1618371947078-e6a83940f8cd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwzfHxpbmRvbmVzaWFuJTIwc3R1ZGVudCUyMHRlYW0lMjBwb3J0cmFpdCUyMGhpZ2glMjBzY2hvb2x8ZW58MHx8fHwxNzg4NjcyOTQ2fDA&ixlib=rb-4.1.0&q=85"
+      }
+    ]
+  },
+  "sections_breakdown": {
+    "navigation_header": {
+      "brand": "CandiSemarang.id — ODCB Ancient Sites Portal",
+      "badge": "Lomba Karya Tulis / Digital SMA N 5 Semarang",
+      "controls": ["SFX Audio Toggle (Sound / Mute)", "Filter by Century (7th - 13th C.)", "Quick Nav Links (Peta, Situs ODCB, BRT Trans Semarang, Tim Kami)"]
+    },
+    "hero_section": {
+      "title": "Jejak Peradaban Mataram Kuno di Tanah Semarang",
+      "subtitle": "Eksplorasi Interaktif Objek Diduga Cagar Budaya (ODCB) Abad 7–13 Masehi Karya Siswa Kelas X-8 SMA Negeri 5 Semarang",
+      "interactive_map": "Full-width or 2-column responsive Leaflet Map with interactive pins, live detail drawer, BRT Trans Semarang corridor routes, Grab/Gojek deep-links"
+    },
+    "sites_grid_carousel": {
+      "filters": ["Semua ODCB", "Candi / Temple", "Petirtaan / Sacred Water", "Prasasti / Inscription", "Situs Arkeologi"],
+      "card_features": ["Site Photo Gallery Carousel", "ODCB Registration ID & Era Badge", "GPS Coordinates & Elevation", "BRT Trans Semarang Nearest Bus Stop", "Grab/Gojek Navigation Button", "Detailed Historical Narrative Drawer Trigger"]
+    },
+    "brt_transport_guide": {
+      "title": "Panduan Transportasi Publik & Akses Navigasi",
+      "features": ["BRT Trans Semarang Corridor Map & Fare Info (Rp 3.500 / Rp 1.000 Pelajar)", "Deep link launcher for Grab (grab://) and Gojek (gojek://) with fallback Google Maps navigation"]
+    },
+    "team_profile_section": {
+      "title": "Tim Peneliti X-8 SMA N 5 Semarang",
+      "subtitle": "Kolaborasi Akademik & Teknologi Digital Cagar Budaya",
+      "card_details": ["Photo portrait with gold border", "Name & Role in research", "Class X-8 SMAN 5 Semarang badge", "Portfolio achievements & Social/Email links"]
+    },
+    "footer": {
+      "text": "Disusun untuk Kompetisi Akademik Cagar Budaya Semarang 2026 • SMA Negeri 5 Semarang",
+      "quick_links": ["Dinas Kebudayaan Kota Semarang", "Balai Pelestarian Kebudayaan (BPK) Wilayah X", "Peta Tematik Trans Semarang"]
+    }
+  },
+  "test_ids_guidelines": {
+    "header_sfx_toggle": "data-testid=\"sfx-mute-toggle\"",
+    "map_container": "data-testid=\"interactive-leaflet-map\"",
+    "map_pin": "data-testid=\"map-pin-site-{site_id}\"",
+    "site_drawer": "data-testid=\"site-detail-drawer\"",
+    "site_card": "data-testid=\"site-card-{site_id}\"",
+    "brt_info_button": "data-testid=\"btn-brt-route-{site_id}\"",
+    "grab_deeplink": "data-testid=\"btn-grab-deeplink-{site_id}\"",
+    "gojek_deeplink": "data-testid=\"btn-gojek-deeplink-{site_id}\"",
+    "team_member_card": "data-testid=\"team-card-{member_index}\"",
+    "century_filter": "data-testid=\"filter-century-{century_id}\""
+  },
+  "instructions_to_main_agent": [
+    "Ensure Leaflet CSS ('leaflet/dist/leaflet.css') is imported properly so map markers and tiles render cleanly.",
+    "Do NOT use pure black or sterile gray background. Use warm papyrus/cream backgrounds (#F9F5EC) with maroon text (#5B1212) and antique gold borders (#C5A059).",
+    "All interactive elements (buttons, pins, cards, filters) MUST contain data-testid attributes according to test_ids_guidelines.",
+    "Implement Web Audio API fallback chime sound for the SFX toggle so sound feedback works out of the box even before external mp3 assets are loaded.",
+    "Add responsive side/bottom drawer for site details when a pin or card is clicked.",
+    "Include BRT Trans Semarang corridor details (e.g. Koridor 1, Koridor 2, Feeder) and direct Grab/Gojek/Google Maps navigation links for each ODCB site."
+  ]
+}
