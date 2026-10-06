@@ -23,14 +23,13 @@ export const TeamSection = () => {
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#C5A059]/20 border-2 border-[#C5A059] font-mono text-[11px] uppercase tracking-[0.22em] text-[#8C6D1F] mb-4">
-            <Sparkles size={13} /> Tim Peneliti Kelas X-8
+            <Sparkles size={13} /> Tim Peneliti SMAN 5 Semarang
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#5B1212] leading-tight mb-4">
             Kolaborasi <span className="italic text-[#7A1C1C]">Akademik & Digital</span> SMA N 5 Semarang
           </h2>
           <p className="text-base sm:text-lg text-[#5A4A42] leading-relaxed">
-            Empat siswa X-8 yang meneliti, mendesain, dan membangun platform digital ODCB
-            Semarang untuk kompetisi cagar budaya akademik.
+            Profil Pendiri website ODCB Ancient Sites Portal, yang melakukan penelitian secara langsung hingga terjun ke lapangan untuk mendapatkan data secara real, mendesain keseluruhan website dalam rangka membantu pendataan situs ODCB dan menyadarkan masyarakat akan pentingnya melestarikan situs ODCB.
           </p>
         </div>
 

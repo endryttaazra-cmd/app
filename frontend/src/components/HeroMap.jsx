@@ -231,14 +231,14 @@ export const HeroMap = ({ onOpenFullDetail }) => {
           {/* Text side */}
           <div className="lg:col-span-5 space-y-6">
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[#C5A059] bg-[#C5A059]/15 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8C6D1F]">
-              <Compass size={13} /> Lomba Digital Cagar Budaya · SMA N 5 Semarang
+              <Compass size={13} /> Visualisasi Digital ODCB yang Tersebar di Kota Semarang
             </span>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#4A0E0E] leading-[1.05] tracking-tight">
               Jejak Peradaban{" "}
-              <span className="text-[#7A1C1C] italic">Mataram Kuno</span>
+              <span className="text-[#7A1C1C] italic">Hindu Budha</span>
               <br />
-              di Tanah <span className="underline decoration-[#C5A059] decoration-4 underline-offset-4">Semarang</span>
+              di Kota <span className="underline decoration-[#C5A059] decoration-4 underline-offset-4">Semarang</span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#5A4A42] leading-relaxed max-w-lg">
@@ -266,7 +266,7 @@ export const HeroMap = ({ onOpenFullDetail }) => {
                 className="rounded-full border-2 border-[#7A1C1C]/40 text-[#7A1C1C] font-serif font-bold px-6 py-3 hover:border-[#7A1C1C] hover:bg-[#7A1C1C]/5 transition-all"
                 data-testid="hero-cta-team"
               >
-                Tim Peneliti X-8
+                Tim Peneliti SMA 5
               </button>
             </div>
 
@@ -280,8 +280,8 @@ export const HeroMap = ({ onOpenFullDetail }) => {
                 <p className="font-serif text-3xl font-bold text-[#5B1212]">7–13</p>
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">Kelas</p>
-                <p className="font-serif text-3xl font-bold text-[#5B1212]">X-8</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">Instansi</p>
+                <p className="font-serif text-xl sm:text-2xl font-bold text-[#5B1212] leading-tight">SMAN 5 SEMARANG</p>
               </div>
             </div>
           </div>
@@ -296,7 +296,7 @@ export const HeroMap = ({ onOpenFullDetail }) => {
                 <MapPin size={12} /> Semarang Region
               </div>
               <div className="absolute top-4 right-4 z-[500] px-3 py-1.5 rounded-full bg-[#FFFDF9]/90 backdrop-blur border border-[#C5A059] font-mono text-[10px] uppercase tracking-widest text-[#5B1212]">
-                Klik pin untuk detail
+                Klik pin marker untuk detail
               </div>
 
               <MapContainer
@@ -328,7 +328,7 @@ export const HeroMap = ({ onOpenFullDetail }) => {
               </MapContainer>
             </div>
             <p className="mt-3 text-center font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">
-              Peta interaktif • Drag · Zoom · Klik pin emas
+              Peta Interaktif
             </p>
           </div>
         </div>

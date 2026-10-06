@@ -47,8 +47,12 @@ export const Navigation = () => {
           className="flex items-center gap-3 group"
           data-testid="nav-brand"
         >
-          <span className="inline-flex items-center justify-center h-10 w-10 rounded-full bg-[#7A1C1C] text-[#F4D57A] shadow-[0_0_0_2px_#C5A059] group-hover:rotate-6 transition-transform">
-            <Landmark size={20} strokeWidth={2.2} />
+          <span className="inline-flex items-center justify-center h-11 w-11 rounded-full bg-[#2C1212] p-1 shadow-[0_0_0_2px_#C5A059] group-hover:rotate-6 transition-transform overflow-hidden">
+            <img
+              src="/images/logo-odcb.jpeg"
+              alt="Logo ODCB Explorers Semarang"
+              className="h-full w-full object-cover rounded-full"
+            />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-serif font-bold text-lg sm:text-xl text-[#5B1212] tracking-tight">

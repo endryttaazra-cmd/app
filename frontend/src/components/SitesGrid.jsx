@@ -210,12 +210,11 @@ export const SitesGrid = ({ focusId, onFocusHandled }) => {
             <Landmark size={13} /> Katalog ODCB Semarang
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#5B1212] leading-tight mb-4">
-            Delapan Situs, <span className="italic text-[#7A1C1C]">Enam Abad Peradaban</span>
+            Menilik Masa Lalu <span className="italic text-[#7A1C1C]">Lewat Lorong Waktu ODCB</span>
           </h2>
           <p className="text-base sm:text-lg text-[#5A4A42] leading-relaxed">
-            Kompilasi Objek Diduga Cagar Budaya di kawasan Semarang Raya — dari
-            candi Hindu-Siwa, petirtaan sakral, hingga prasasti Wangsa Syailendra.
-            Filter berdasarkan tipe atau abad untuk memudahkan eksplorasi.
+            Kompilasi Objek Diduga Cagar Budaya di Kawasan Kota Semarang — dari
+            Lingga Yoni, Lapik Sajen, hingga Arca Ganesha berkaki satu.
           </p>
         </div>
 
