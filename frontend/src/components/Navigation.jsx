@@ -3,10 +3,10 @@ import { Volume2, VolumeX, Menu, X, Landmark } from "lucide-react";
 import { useSfxContext } from "@/context/SfxContext";
 
 const links = [
-  { href: "#peta", label: "Peta" },
-  { href: "#situs", label: "Situs ODCB" },
-  { href: "#transport", label: "BRT & Akses" },
-  { href: "#tim", label: "Tim Kami" },
+  { href: "#peta", label: "Map" },
+  { href: "#situs", label: "ODCB Sites" },
+  { href: "#transport", label: "BRT & Access" },
+  { href: "#tim", label: "Our Team" },
 ];
 
 export const Navigation = () => {
@@ -56,10 +56,10 @@ export const Navigation = () => {
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-serif font-bold text-lg sm:text-xl text-[#5B1212] tracking-tight">
-              CandiSemarang.id
+              ODCB Explorers Semarang
             </span>
             <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#8C6D1F]">
-              ODCB Ancient Sites Portal
+              Ancient Sites Portal · SMA N 5 Semarang
             </span>
           </span>
         </a>
@@ -84,7 +84,7 @@ export const Navigation = () => {
             onClick={() => {
               toggleMute();
             }}
-            aria-label={muted ? "Aktifkan suara" : "Matikan suara"}
+            aria-label={muted ? "Enable sound" : "Mute sound"}
             data-testid="sfx-mute-toggle"
             className="relative h-10 w-10 rounded-full border-2 border-[#C5A059]/60 bg-[#FFFDF9] text-[#7A1C1C] hover:bg-[#7A1C1C] hover:text-[#F4D57A] hover:border-[#7A1C1C] transition-all duration-300 flex items-center justify-center shadow-sm"
           >

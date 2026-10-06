@@ -4,10 +4,10 @@ import { useSfxContext } from "@/context/SfxContext";
 import { MapPin, Bus, ExternalLink, ChevronLeft, ChevronRight, ScrollText, Landmark } from "lucide-react";
 
 const CATEGORY_STYLES = {
-  candi: { bg: "#7A1C1C", text: "#F4D57A", border: "#D4AF37" },
-  petirtaan: { bg: "#1F5F5B", text: "#FFFFFF", border: "#A3E0DC" },
-  prasasti: { bg: "#4A3B32", text: "#FFFFFF", border: "#C5A059" },
-  situs: { bg: "#8C6D1F", text: "#FFFFFF", border: "#F2ECE0" },
+  lingga: { bg: "#7A1C1C", text: "#F4D57A", border: "#D4AF37" },
+  yoni: { bg: "#1F5F5B", text: "#FFFFFF", border: "#A3E0DC" },
+  "watu-lumpang": { bg: "#8C6D1F", text: "#FFFFFF", border: "#F2ECE0" },
+  nisan: { bg: "#4A3B32", text: "#FFFFFF", border: "#C5A059" },
 };
 
 const PhotoCarousel = ({ images, siteId }) => {
@@ -126,13 +126,13 @@ const SiteCard = ({ site, focused }) => {
 
         <div className="rounded-lg bg-[#7A1C1C]/5 border border-[#7A1C1C]/15 p-3">
           <div className="flex items-center gap-2 text-xs text-[#5B1212] font-semibold mb-1.5">
-            <Bus size={13} /> BRT Trans Semarang
+            <Bus size={13} /> Trans Semarang BRT
           </div>
           <p className="text-xs text-[#3E322B]">
             <span className="font-mono text-[10px] text-[#8C6D1F]">
               {site.brt.corridor}
             </span>{" "}
-            — Halte terdekat: <b>{site.brt.nearestStop}</b> ({site.brt.walkDistance})
+            — Nearest stop: <b>{site.brt.nearestStop}</b> ({site.brt.walkDistance})
           </p>
         </div>
 
@@ -207,14 +207,14 @@ export const SitesGrid = ({ focusId, onFocusHandled }) => {
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-3xl mb-12">
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#7A1C1C] text-[#F4D57A] font-mono text-[11px] uppercase tracking-[0.22em] mb-4">
-            <Landmark size={13} /> Katalog ODCB Semarang
+            <Landmark size={13} /> Semarang ODCB Catalog
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#5B1212] leading-tight mb-4">
-            Menilik Masa Lalu <span className="italic text-[#7A1C1C]">Lewat Lorong Waktu ODCB</span>
+            Looking Back Through <span className="italic text-[#7A1C1C]">the Corridor of ODCB Time</span>
           </h2>
           <p className="text-base sm:text-lg text-[#5A4A42] leading-relaxed">
-            Kompilasi Objek Diduga Cagar Budaya di Kawasan Kota Semarang — dari
-            Lingga Yoni, Lapik Sajen, hingga Arca Ganesha berkaki satu.
+            A compilation of Suspected Cultural Heritage Objects across Semarang —
+            from Lingga Yoni and Offering Pedestals to the one-footed Ganesha statue.
           </p>
         </div>
 
@@ -264,7 +264,7 @@ export const SitesGrid = ({ focusId, onFocusHandled }) => {
           <div className="text-center py-20 rounded-2xl border-2 border-dashed border-[#C5A059]/50 bg-[#FFFDF9]/50">
             <ScrollText className="mx-auto mb-3 text-[#8C6D1F]" size={32} />
             <p className="font-serif text-lg text-[#5B1212]">
-              Tidak ada situs sesuai filter tersebut.
+              No sites match the selected filter.
             </p>
           </div>
         ) : (

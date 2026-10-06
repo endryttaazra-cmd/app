@@ -107,7 +107,7 @@ const SiteDrawer = ({ site, onClose, onFullDetail }) => {
             </div>
             <div className="rounded-lg border border-[#C5A059]/40 bg-[#F9F5EC]/60 p-3">
               <p className="font-mono text-[10px] uppercase tracking-widest text-[#8C6D1F] mb-1">
-                Kerajaan
+                Kingdom
               </p>
               <p className="font-serif font-bold text-[#5B1212] text-sm leading-tight">
                 {site.kingdom}
@@ -117,7 +117,7 @@ const SiteDrawer = ({ site, onClose, onFullDetail }) => {
 
           <div>
             <h4 className="flex items-center gap-2 font-serif font-bold text-[#5B1212] mb-2">
-              <ScrollText size={16} /> Sekilas Situs
+              <ScrollText size={16} /> Site Overview
             </h4>
             <p className="text-sm text-[#3E322B] leading-relaxed line-clamp-6">
               {site.history}
@@ -126,23 +126,23 @@ const SiteDrawer = ({ site, onClose, onFullDetail }) => {
 
           <div className="rounded-xl border-2 border-[#7A1C1C]/20 bg-[#7A1C1C]/5 p-4">
             <h4 className="flex items-center gap-2 font-serif font-bold text-[#5B1212] mb-3">
-              <Bus size={16} /> Rute BRT Trans Semarang
+              <Bus size={16} /> Trans Semarang BRT Route
             </h4>
             <ul className="space-y-1.5 text-sm text-[#3E322B]">
               <li>
-                <span className="font-mono text-xs text-[#8C6D1F]">KORIDOR</span>{" "}
+                <span className="font-mono text-xs text-[#8C6D1F]">CORRIDOR</span>{" "}
                 — {site.brt.corridor}
               </li>
               <li>
-                <span className="font-mono text-xs text-[#8C6D1F]">HALTE</span>{" "}
+                <span className="font-mono text-xs text-[#8C6D1F]">STOP</span>{" "}
                 — {site.brt.nearestStop}
               </li>
               <li>
-                <span className="font-mono text-xs text-[#8C6D1F]">JARAK</span>{" "}
+                <span className="font-mono text-xs text-[#8C6D1F]">DISTANCE</span>{" "}
                 — {site.brt.walkDistance}
               </li>
               <li>
-                <span className="font-mono text-xs text-[#8C6D1F]">TARIF</span>{" "}
+                <span className="font-mono text-xs text-[#8C6D1F]">FARE</span>{" "}
                 — {site.brt.fare}
               </li>
             </ul>
@@ -150,7 +150,7 @@ const SiteDrawer = ({ site, onClose, onFullDetail }) => {
 
           <div>
             <h4 className="flex items-center gap-2 font-serif font-bold text-[#5B1212] mb-3">
-              <NavIcon size={16} /> Booking Ride-Hailing
+              <NavIcon size={16} /> Ride-Hailing Booking
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <a
@@ -181,7 +181,7 @@ const SiteDrawer = ({ site, onClose, onFullDetail }) => {
                 onClick={() => play("click")}
                 className="col-span-2 flex items-center justify-center gap-2 rounded-lg border-2 border-[#7A1C1C]/30 text-[#7A1C1C] font-semibold text-sm py-2.5 hover:bg-[#7A1C1C] hover:text-[#F4D57A] hover:border-[#7A1C1C] transition-all"
               >
-                Buka di Google Maps <ExternalLink size={13} />
+                Open in Google Maps <ExternalLink size={13} />
               </a>
             </div>
           </div>
@@ -195,7 +195,7 @@ const SiteDrawer = ({ site, onClose, onFullDetail }) => {
             data-testid={`btn-full-detail-${site.id}`}
             className="group w-full rounded-full bg-[#7A1C1C] text-[#F4D57A] font-serif font-bold py-3.5 tracking-wide flex items-center justify-center gap-2 hover:bg-[#5C1313] transition-all shadow-[0_6px_20px_rgba(122,28,28,0.35)]"
           >
-            Lihat Detail Lengkap Situs
+            Full Site Details
             <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
@@ -231,20 +231,20 @@ export const HeroMap = ({ onOpenFullDetail }) => {
           {/* Text side */}
           <div className="lg:col-span-5 space-y-6">
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[#C5A059] bg-[#C5A059]/15 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8C6D1F]">
-              <Compass size={13} /> Visualisasi Digital ODCB yang Tersebar di Kota Semarang
+              <Compass size={13} /> Digital Visualization of ODCB Across Semarang
             </span>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#4A0E0E] leading-[1.05] tracking-tight">
-              Jejak Peradaban{" "}
-              <span className="text-[#7A1C1C] italic">Hindu Budha</span>
+              Traces of{" "}
+              <span className="text-[#7A1C1C] italic">Hindu-Buddhist</span>
               <br />
-              di Kota <span className="underline decoration-[#C5A059] decoration-4 underline-offset-4">Semarang</span>
+              Civilization in <span className="underline decoration-[#C5A059] decoration-4 underline-offset-4">Semarang</span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#5A4A42] leading-relaxed max-w-lg">
-              Eksplorasi interaktif <b className="text-[#7A1C1C]">Objek Diduga Cagar Budaya (ODCB)</b>{" "}
-              abad ke-7 hingga ke-13 Masehi. Klik pin emas pada peta untuk membuka
-              detail situs, panduan BRT Trans Semarang, serta booking langsung Grab/Gojek.
+              An interactive exploration of <b className="text-[#7A1C1C]">Suspected Cultural Heritage Objects (ODCB)</b>{" "}
+              from the 8th to 15th century CE. Click a gold pin on the map to open
+              a site summary, Trans Semarang BRT routing, and instant Grab/Gojek booking.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -256,7 +256,7 @@ export const HeroMap = ({ onOpenFullDetail }) => {
                 data-testid="hero-cta-explore-sites"
                 className="rounded-full bg-[#7A1C1C] text-[#F4D57A] font-serif font-bold px-6 py-3 hover:bg-[#5C1313] transition-all shadow-[0_6px_18px_rgba(122,28,28,0.3)] flex items-center gap-2"
               >
-                Jelajahi Katalog Situs <ArrowRight size={16} />
+                Explore Site Catalog <ArrowRight size={16} />
               </button>
               <button
                 onClick={() => {
@@ -266,21 +266,21 @@ export const HeroMap = ({ onOpenFullDetail }) => {
                 className="rounded-full border-2 border-[#7A1C1C]/40 text-[#7A1C1C] font-serif font-bold px-6 py-3 hover:border-[#7A1C1C] hover:bg-[#7A1C1C]/5 transition-all"
                 data-testid="hero-cta-team"
               >
-                Tim Peneliti SMA 5
+                SMA 5 Research Team
               </button>
             </div>
 
             <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#C5A059]/40">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">Situs</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">Sites</p>
                 <p className="font-serif text-3xl font-bold text-[#5B1212]">{sites.length}</p>
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">Abad</p>
-                <p className="font-serif text-3xl font-bold text-[#5B1212]">7–13</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">Era</p>
+                <p className="font-serif text-3xl font-bold text-[#5B1212]">8–15c</p>
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">Instansi</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">Institution</p>
                 <p className="font-serif text-xl sm:text-2xl font-bold text-[#5B1212] leading-tight">SMAN 5 SEMARANG</p>
               </div>
             </div>
@@ -296,7 +296,7 @@ export const HeroMap = ({ onOpenFullDetail }) => {
                 <MapPin size={12} /> Semarang Region
               </div>
               <div className="absolute top-4 right-4 z-[500] px-3 py-1.5 rounded-full bg-[#FFFDF9]/90 backdrop-blur border border-[#C5A059] font-mono text-[10px] uppercase tracking-widest text-[#5B1212]">
-                Klik pin marker untuk detail
+                Click pin for details
               </div>
 
               <MapContainer
@@ -328,7 +328,7 @@ export const HeroMap = ({ onOpenFullDetail }) => {
               </MapContainer>
             </div>
             <p className="mt-3 text-center font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">
-              Peta Interaktif
+              Interactive Map
             </p>
           </div>
         </div>

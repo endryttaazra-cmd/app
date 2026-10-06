@@ -1,251 +1,283 @@
 // ============================================================
-// SEMARANG ODCB HERITAGE SITES — MODULAR DATA FILE
-// ------------------------------------------------------------
-// Edit this file directly to update site details, coordinates,
-// images, BRT routes, or Grab/Gojek deep-links.
+// SEMARANG ODCB HERITAGE SITES — MODULAR DATA (EN)
+// Edit this file directly to update site content.
 // ============================================================
 
 export const siteCategories = [
-  { id: "all", label: "Semua ODCB" },
-  { id: "candi", label: "Candi / Temple" },
-  { id: "petirtaan", label: "Petirtaan / Sacred Water" },
-  { id: "prasasti", label: "Prasasti / Inscription" },
-  { id: "situs", label: "Situs Arkeologi" },
+  { id: "all", label: "All ODCB" },
+  { id: "lingga", label: "Lingga" },
+  { id: "yoni", label: "Yoni & Lapik Arca" },
+  { id: "watu-lumpang", label: "Watu Lumpang" },
+  { id: "nisan", label: "Majapahit Headstone" },
 ];
 
 export const centuryFilters = [
-  { id: "all", label: "Semua Abad" },
-  { id: "7", label: "Abad 7 M" },
-  { id: "8", label: "Abad 8 M" },
-  { id: "9", label: "Abad 9 M" },
-  { id: "10", label: "Abad 10 M" },
-  { id: "11", label: "Abad 11 M" },
-  { id: "12", label: "Abad 12–13 M" },
+  { id: "all", label: "All Centuries" },
+  { id: "8-10", label: "8th–10th c. (Mataram Kuno)" },
+  { id: "13-15", label: "13th–15th c. (Majapahit)" },
 ];
 
 export const sites = [
   {
-    id: "candi-tugu",
-    name: "Candi Tugu",
-    classification: "ODCB — Candi (Temple)",
-    category: "candi",
-    era: "Abad 8–9 M",
-    century: "8",
-    kingdom: "Mataram Kuno / Wangsa Sanjaya",
-    coordinates: { lat: -6.9861, lng: 110.3421 },
-    address: "Jl. Walisongo, Kel. Tugurejo, Kec. Tugu, Kota Semarang",
-    locationNote: "Alamat pasti terverifikasi (situs terpelihara oleh BPK Wilayah X).",
+    id: "lingga-makam-sentono",
+    name: "Lingga at Sentono Public Cemetery",
+    classification: "ODCB — Repurposed Lingga Headstone",
+    category: "lingga",
+    era: "8th–10th century CE",
+    century: "8-10",
+    kingdom: "Mataram Kuno (Classical Central Java)",
+    coordinates: { lat: -7.05688, lng: 110.34869 },
+    address:
+      "Sentono Public Cemetery Complex, Ngijo Village, Gunungpati District, Semarang City, Central Java",
+    locationNote: "Verified exact location — accessible public cemetery.",
     history:
-      "Candi Tugu merupakan tetenger (penanda) batas wilayah barat Kota Semarang yang diyakini didirikan pada masa Kerajaan Mataram Kuno. Fondasi batu andesit yang tersisa menandakan struktur pemujaan Hindu-Siwa berukuran kecil, dilengkapi arca Nandi dan lingga-yoni yang kini disimpan di Museum Ronggowarsito.",
+      "The lingga stone at Makam Sentono is carved from solid grey andesite — the signature volcanic stone of Mataram-era temples — standing 30–50 cm tall, ideal for upright placement as a grave marker. Centuries of outdoor weathering have blurred its original anatomical divisions, and its base is now embedded in the soil to stand stable beneath a large shade tree inside the local cemetery.",
     significance:
-      "Menjadi bukti persebaran budaya Hindu-Jawa di pesisir utara Jawa Tengah pada abad ke-8 M, sekaligus rujukan toponimi Kecamatan Tugu.",
+      "Originally a sacred Hindu-Siva object symbolizing the deity and fertility, this lingga represents a classic case of adaptive reuse: as Islam spread, fallen temple fragments were repurposed by local communities as grave markers, honoring ancestors through surviving sacred stone.",
     images: [
-      "https://images.unsplash.com/photo-1715704170964-fbd0a6ff3e2a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxhbmNpZW50JTIwdGVtcGxlJTIwaW5kb25lc2lhJTIwc2VtYXJhbmclMjBoZXJpdGFnZXxlbnwwfHx8fDE3ODg2NzI5NDZ8MA&ixlib=rb-4.1.0&q=85",
-      "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    ],
-    brt: {
-      corridor: "Koridor 1 (Mangkang – Penggaron)",
-      nearestStop: "Halte BRT Tugu (Jl. Walisongo)",
-      walkDistance: "±150 m dari halte menuju situs",
-      fare: "Rp 3.500 (umum) / Rp 1.000 (pelajar)",
-    },
-  },
-  {
-    id: "situs-pragota",
-    name: "Situs Pragota (Bergota)",
-    classification: "ODCB — Situs Arkeologi",
-    category: "situs",
-    era: "Abad 7–8 M",
-    century: "7",
-    kingdom: "Prasasti Plumpungan / Kerajaan Hindu Awal Jawa Tengah",
-    coordinates: { lat: -6.9995, lng: 110.4187 },
-    address: "Bukit Bergota, Kel. Randusari, Kec. Semarang Selatan (deskripsi umum)",
-    locationNote: "Titik pasti belum terpublikasi; area umum Bukit Bergota.",
-    history:
-      "Toponim Pragota disebut dalam Prasasti Plumpungan (750 M) sebagai wilayah di kaki bukit yang menjadi cikal-bakal Semarang. Beberapa serpihan gerabah dan struktur bata kuno ditemukan di area Bergota, menandakan permukiman tua abad ke-7 M.",
-    significance:
-      "Kunci historis untuk merekonstruksi awal keberadaan permukiman Semarang jauh sebelum masa Kesultanan Demak.",
-    images: [
-      "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxpbmRvbmVzaWElMjBoaXN0b3JpY2FsJTIwc2l0ZSUyMHN0b25lJTIwc2N1bHB0dXJlfGVufDB8fHx8MTc4ODY3Mjk0N3ww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&q=85",
       "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     ],
     brt: {
-      corridor: "Koridor 2 (Terboyo – Sisemut) + Feeder K3D",
-      nearestStop: "Halte Bergota / RS Kariadi",
-      walkDistance: "±500 m menuju punggung bukit",
-      fare: "Rp 3.500 (umum) / Rp 1.000 (pelajar)",
+      corridor: "Trans Semarang Corridor 7 (Gunungpati)",
+      nearestStop: "Halte UNNES Sekaran (nearest BRT access)",
+      walkDistance: "±2 km to Ngijo (ride-hailing recommended)",
+      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
     },
   },
   {
-    id: "situs-petirtaan-derekan",
-    name: "Petirtaan Derekan",
-    classification: "ODCB — Petirtaan (Sacred Spring)",
-    category: "petirtaan",
-    era: "Abad 9 M",
-    century: "9",
-    kingdom: "Mataram Kuno / Wangsa Syailendra",
-    coordinates: { lat: -7.1642, lng: 110.4128 },
-    address: "Desa Derekan, Kec. Pringapus, Kab. Semarang",
-    locationNote: "Alamat pasti; kolam pemandian kuno aktif dilestarikan.",
+    id: "lingga-kedungpane-mijen",
+    name: "Lingga Headstone at Kedungpane",
+    classification: "ODCB — Repurposed Lingga Headstone",
+    category: "lingga",
+    era: "8th–10th century CE",
+    century: "8-10",
+    kingdom: "Mataram Kuno (Classical Central Java)",
+    coordinates: { lat: -7.04165, lng: 110.33699 },
+    address:
+      "Jl. Untung Suropati, Kedungpane, Mijen District, Semarang City, Central Java 50211",
+    locationNote: "Verified exact location with postcode.",
     history:
-      "Petirtaan Derekan adalah kolam sakral peninggalan abad ke-9 M dengan pancuran batu andesit berbentuk kepala kala. Struktur ini diperkirakan berfungsi sebagai tempat penyucian ritual masa Mataram Kuno, sezaman dengan Candi Ngempon di dekatnya.",
+      "This moderate-sized andesite lingga (~35–50 cm visible above ground) is planted vertically into cemetery soil as a maesan (grave marker). The massive volcanic andesite shows significant natural corrosion from centuries of outdoor exposure, yet its sacred vertical form remains intact.",
     significance:
-      "Salah satu petirtaan tertua yang masih memancarkan air jernih hingga kini, menjadi bukti sistem hidrologi sakral Hindu-Buddha.",
+      "Historically a Hindu-Siva ritual symbol representing the deity and fertility (phallus). Within Mijen's rich archaeological cluster, it likely marked a sacred boundary of blessed agricultural land or belonged to a small local temple that collapsed with the kingdom's fall.",
     images: [
-      "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHw0fHxpbmRvbmVzaWElMjBoaXN0b3JpY2FsJTIwc2l0ZSUyMHN0b25lJTIwc2N1bHB0dXJlfGVufDB8fHx8MTc4ODY3Mjk0N3ww&ixlib=rb-4.1.0&q=85",
-    ],
-    brt: {
-      corridor: "Feeder Pringapus (BRT Trans Jateng Semarang–Bawen)",
-      nearestStop: "Halte Pringapus (transfer feeder desa)",
-      walkDistance: "±800 m menuju Desa Derekan",
-      fare: "Rp 4.000 (umum) / Rp 2.000 (pelajar)",
-    },
-  },
-  {
-    id: "candi-ngempon",
-    name: "Candi Ngempon",
-    classification: "ODCB — Candi (Temple Complex)",
-    category: "candi",
-    era: "Abad 8–9 M",
-    century: "8",
-    kingdom: "Mataram Kuno",
-    coordinates: { lat: -7.1607, lng: 110.4212 },
-    address: "Dusun Ngempon, Ds. Ngempon, Kec. Bergas, Kab. Semarang",
-    locationNote: "Alamat pasti; kompleks 4 candi Hindu-Siwa.",
-    history:
-      "Kompleks Candi Ngempon terdiri atas empat bangunan candi Hindu bergaya Jawa Tengahan yang ditemukan tahun 1952. Berbahan batu andesit dengan relief kala-makara sederhana, kompleks ini pernah menjadi sentra pendidikan resi (empu) — asal-usul nama 'Ngempon'.",
-    significance:
-      "Menunjukkan tradisi keagamaan Siwaistik di lereng Gunung Ungaran serta kaitan dengan Petirtaan Derekan sebagai sistem sakral terpadu.",
-    images: [
-      "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwyfHxhbmNpZW50JTIwdGVtcGxlJTIwaW5kb25lc2lhJTIwc2VtYXJhbmclMjBoZXJpdGFnZXxlbnwwfHx8fDE3ODg2NzI5NDZ8MA&ixlib=rb-4.1.0&q=85",
-      "https://images.unsplash.com/photo-1715704170964-fbd0a6ff3e2a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxhbmNpZW50JTIwdGVtcGxlJTIwaW5kb25lc2lhJTIwc2VtYXJhbmclMjBoZXJpdGFnZXxlbnwwfHx8fDE3ODg2NzI5NDZ8MA&ixlib=rb-4.1.0&q=85",
-    ],
-    brt: {
-      corridor: "Trans Jateng Koridor Semarang–Bawen",
-      nearestStop: "Halte Karangjati / Bergas",
-      walkDistance: "±1.2 km ke lokasi (disarankan ride-hailing)",
-      fare: "Rp 4.000 (umum) / Rp 2.000 (pelajar)",
-    },
-  },
-  {
-    id: "prasasti-sojomerto",
-    name: "Prasasti Sojomerto",
-    classification: "ODCB — Prasasti (Stone Inscription)",
-    category: "prasasti",
-    era: "Abad 7 M",
-    century: "7",
-    kingdom: "Wangsa Syailendra Awal",
-    coordinates: { lat: -7.0421, lng: 109.9812 },
-    address: "Ds. Sojomerto, Kec. Reban, Kab. Batang (area kultural Semarang Raya)",
-    locationNote: "Batu asli disimpan di lokasi; replika di Museum Ronggowarsito Semarang.",
-    history:
-      "Prasasti Sojomerto berbahasa Melayu Kuno-Jawa Kuno menyebut tokoh Dapunta Selendra sebagai leluhur Wangsa Syailendra. Diperkirakan berasal dari abad ke-7 M dan menjadi kunci penelusuran asal-usul Syailendra sebelum berkuasa di Jawa Tengah.",
-    significance:
-      "Prasasti awal yang menghubungkan tradisi maritim Sriwijaya-Melayu dengan cikal-bakal wangsa penguasa Candi Borobudur.",
-    images: [
-      "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxpbmRvbmVzaWElMjBoaXN0b3JpY2FsJTIwc2l0ZSUyMHN0b25lJTIwc2N1bHB0dXJlfGVufDB8fHx8MTc4ODY3Mjk0N3ww&ixlib=rb-4.1.0&q=85",
       "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&q=85",
     ],
     brt: {
-      corridor: "Trans Jateng Semarang–Batang (rencana koridor lanjutan)",
-      nearestStop: "Terminal Batang (transfer angkot desa)",
-      walkDistance: "±2 km menuju Ds. Sojomerto",
-      fare: "Rp 15.000 (umum) — kombinasi BRT & angkot",
-    },
-  },
-  {
-    id: "candi-gedong-songo",
-    name: "Candi Gedong Songo",
-    classification: "ODCB — Kompleks Candi",
-    category: "candi",
-    era: "Abad 8–9 M",
-    century: "9",
-    kingdom: "Mataram Kuno / Wangsa Sanjaya",
-    coordinates: { lat: -7.2103, lng: 110.3419 },
-    address: "Ds. Candi, Kec. Bandungan, Kab. Semarang",
-    locationNote: "Alamat pasti; kompleks wisata dan konservasi aktif.",
-    history:
-      "Kompleks Gedong Songo terdiri dari sembilan bangunan candi Hindu-Siwa di lereng Gunung Ungaran pada ketinggian 1.200–1.400 mdpl. Dibangun pada abad ke-9 M semasa Rakai Pikatan, kompleks ini sezaman dengan Candi Prambanan.",
-    significance:
-      "Menjadi pusat pemujaan Siwa di dataran tinggi Semarang serta contoh tata letak candi berundak yang selaras dengan lanskap gunung berapi.",
-    images: [
-      "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHw0fHxpbmRvbmVzaWElMjBoaXN0b3JpY2FsJTIwc2l0ZSUyMHN0b25lJTIwc2N1bHB0dXJlfGVufDB8fHx8MTc4ODY3Mjk0N3ww&ixlib=rb-4.1.0&q=85",
-      "https://images.unsplash.com/photo-1625639385016-1c2eca2af763?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHszfHxhbmNpZW50JTIwdGVtcGxlJTIwaW5kb25lc2lhJTIwc2VtYXJhbmclMjBoZXJpdGFnZXxlbnwwfHx8fDE3ODg2NzI5NDZ8MA&ixlib=rb-4.1.0&q=85",
-    ],
-    brt: {
-      corridor: "Trans Jateng Semarang–Bawen + Feeder Bandungan",
-      nearestStop: "Halte Bawen / Terminal Bandungan",
-      walkDistance: "Lanjut ojek/Grab ±8 km ke tiket masuk",
-      fare: "Rp 4.000 BRT + Rp 25.000 Ride-hailing (est.)",
-    },
-  },
-  {
-    id: "situs-candi-duduhan",
-    name: "Situs Candi Duduhan",
-    classification: "ODCB — Situs Arkeologi Candi",
-    category: "situs",
-    era: "Abad 9–10 M",
-    century: "10",
-    kingdom: "Mataram Kuno Akhir",
-    coordinates: { lat: -7.088, lng: 110.4675 },
-    address: "Perumahan Duduhan, Kec. Mijen, Kota Semarang (deskripsi umum)",
-    locationNote: "Titik pasti belum diumumkan resmi; area umum Mijen.",
-    history:
-      "Situs Candi Duduhan ditandai temuan yoni besar dan pondasi batu di sekitar Mijen. Ekskavasi awal menunjukkan struktur berbentuk candi tunggal beraliran Hindu-Siwa dari abad ke-9–10 M.",
-    significance:
-      "Melengkapi peta persebaran candi di dataran tinggi Semarang barat, memperkuat hipotesis rute peziarahan kuno lintas gunung.",
-    images: [
-      "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwyfHxhbmNpZW50JTIwdGVtcGxlJTIwaW5kb25lc2lhJTIwc2VtYXJhbmclMjBoZXJpdGFnZXxlbnwwfHx8fDE3ODg2NzI5NDZ8MA&ixlib=rb-4.1.0&q=85",
-      "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    ],
-    brt: {
-      corridor: "Koridor 4 (Cangkiran – Stasiun Tawang)",
+      corridor: "Corridor 4 (Cangkiran – Stasiun Tawang)",
       nearestStop: "Halte Mijen / RSUD KRMT Wongsonegoro",
-      walkDistance: "±700 m menuju perumahan Duduhan",
-      fare: "Rp 3.500 (umum) / Rp 1.000 (pelajar)",
+      walkDistance: "±1.5 km to Kedungpane",
+      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
     },
   },
   {
-    id: "situs-batur",
-    name: "Situs Batur",
-    classification: "ODCB — Situs Batur / Reruntuhan Candi",
-    category: "situs",
-    era: "Abad 12–13 M",
-    century: "12",
-    kingdom: "Kerajaan Kadiri / Singhasari Awal",
-    coordinates: { lat: -7.1265, lng: 110.4055 },
-    address: "Kel. Gedanganak, Kec. Ungaran Timur, Kab. Semarang",
-    locationNote: "Alamat area; lokasi persis dilindungi BPK Wilayah X.",
+    id: "watu-lumpang-sendangguwo",
+    name: "Watu Lumpang at Punden Sendangguwo",
+    classification: "ODCB — Monolithic Mortar Stone",
+    category: "watu-lumpang",
+    era: "8th–10th century CE",
+    century: "8-10",
+    kingdom: "Mataram Kuno (Classical Period)",
+    coordinates: { lat: -7.00981, lng: 110.45647 },
+    address:
+      "Sendangguwo, Tembalang District, Semarang City, Central Java 50273",
+    locationNote: "Verified exact location with postcode.",
     history:
-      "Situs Batur berupa reruntuhan struktur bata dan yoni berukuran sedang yang diperkirakan berasal dari fase akhir peralihan Mataram–Kadiri (abad 12–13 M). Temuan gerabah menunjukkan aktivitas ritual kecil hingga masa awal Majapahit.",
+      "A large monolithic natural andesite stone with a deep central cavity resembling a traditional mortar. It stands exposed atop a small punden (sacred mound), flanked by the dense roots of an old bolu tree. Natural weathering is visible, yet authenticity is preserved through regular communal cleaning by local residents.",
     significance:
-      "Menjadi jembatan kronologis antara masa Mataram Kuno dan Majapahit di kawasan Semarang selatan.",
+      "Archaeologically a Classical-era tool for pounding grain and a medium of worship to Dewi Sri (goddess of fertility). In collective Islamic-era memory, the stone was believed to grind medicinal herbs from the Wali Songo tradition — and its hollow, which remains filled with clear water even in drought, is still used by villagers in healing rituals.",
     images: [
-      "https://images.unsplash.com/photo-1625639385016-1c2eca2af763?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHszfHxhbmNpZW50JTIwdGVtcGxlJTIwaW5kb25lc2lhJTIwc2VtYXJhbmclMjBoZXJpdGFnZXxlbnwwfHx8fDE3ODg2NzI5NDZ8MA&ixlib=rb-4.1.0&q=85",
-      "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHw0fHxpbmRvbmVzaWElMjBoaXN0b3JpY2FsJTIwc2l0ZSUyMHN0b25lJTIwc2N1bHB0dXJlfGVufDB8fHx8MTc4ODY3Mjk0N3ww&ixlib=rb-4.1.0&q=85",
+      "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&q=85",
     ],
     brt: {
-      corridor: "Trans Jateng Semarang–Bawen",
-      nearestStop: "Halte Ungaran / RSUD Ungaran",
-      walkDistance: "±1 km menuju Gedanganak",
-      fare: "Rp 4.000 (umum) / Rp 2.000 (pelajar)",
+      corridor: "Corridor 2 (Terboyo – Sisemut)",
+      nearestStop: "Halte Tembalang / Undip",
+      walkDistance: "±1 km to Sendangguwo",
+      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
+    },
+  },
+  {
+    id: "lingga-makam-dukuh",
+    name: "Lingga Headstone at Makam Dukuh",
+    classification: "ODCB — Repurposed Lingga Headstone",
+    category: "lingga",
+    era: "8th–10th century CE",
+    century: "8-10",
+    kingdom: "Mataram Kuno (Classical Central Java)",
+    coordinates: { lat: -7.01168, lng: 110.45706 },
+    address:
+      "Sendangguwo, Tembalang District, Semarang City, Central Java 50273",
+    locationNote: "Verified exact location — part of Dukuh cemetery cluster.",
+    history:
+      "Standing adjacent to the Watu Lumpang punden, this lingga continues the sacred-stone cluster of Sendangguwo. The andesite monolith shows pronounced natural wear and is now embedded upright in cemetery soil as a maesan. Local caretakers preserve it through gotong-royong tradition.",
+    significance:
+      "Together with the neighboring Watu Lumpang, this lingga demonstrates a layered sacred landscape — Hindu-Siva fertility worship in antiquity reinterpreted through Javanese-Islamic ancestor veneration, where the lingga's healing water hollow is still invoked today.",
+    images: [
+      "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    ],
+    brt: {
+      corridor: "Corridor 2 (Terboyo – Sisemut)",
+      nearestStop: "Halte Tembalang / Undip",
+      walkDistance: "±1.1 km to Dukuh cemetery",
+      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
+    },
+  },
+  {
+    id: "lingga-giriloyo-ngaliyan",
+    name: "Lingga Headstone at TPU Giriloyo",
+    classification: "ODCB — Repurposed Lingga Headstone",
+    category: "lingga",
+    era: "8th–10th century CE",
+    century: "8-10",
+    kingdom: "Mataram Kuno (Classical Central Java)",
+    coordinates: { lat: -6.99158, lng: 110.34419 },
+    address:
+      "TPU Giriloyo, Jl. Prof. Dr. Hamka, Tambakaji, Ngaliyan District, Semarang City, Central Java 50181",
+    locationNote: "Verified location — accessible public cemetery.",
+    history:
+      "A massive dark-grey andesite lingga (30–45 cm visible), weathered by over a millennium of outdoor exposure. Its anatomical divisions have blurred, yet it stands firmly as a vertical maesan at Ngaliyan's hilltop cemetery.",
+    significance:
+      "Formerly a Hindu-Siva religious symbol of divinity and fertility, its placement in West Semarang's highlands likely marked a sacred agricultural boundary or belonged to a small temple that collapsed — later assimilated into a venerated communal cemetery.",
+    images: [
+      "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    ],
+    brt: {
+      corridor: "Corridor 1 (Mangkang – Penggaron)",
+      nearestStop: "Halte Ngaliyan",
+      walkDistance: "±500 m to TPU Giriloyo",
+      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
+    },
+  },
+  {
+    id: "yoni-klentengsari-pedalangan",
+    name: "Yoni & Arca Pedestal at Masjid Al-Hudda Klentengsari",
+    classification: "ODCB — Yoni without Lingga + Statue Pedestal",
+    category: "yoni",
+    era: "8th–10th century CE",
+    century: "8-10",
+    kingdom: "Mataram Kuno",
+    coordinates: { lat: -7.0608, lng: 110.4287 },
+    address:
+      "Masjid Al-Hudda, Jl. Durian Utara III, Srondol Wetan / Pedalangan, Banyumanik District, Semarang City",
+    locationNote:
+      "Verified exact location — officially recognized ODCB (plaque dated Nov 30, 2017).",
+    history:
+      "Within the courtyard of Masjid Al-Hudda (built 1987), beside the RW II community hall, stands a yoni without its lingga together with the structural base of a statue (lapik arca). An official plaque reads 'Preservation of the Historical Candi Klentengsari Stones — November 30, 2017.' Local residents still place offerings beneath the large tree that shelters the yoni.",
+    significance:
+      "The square-shaped andesite yoni — typical of Javanese variants versus India's round form — functioned as the pedestal for a (now-missing) portable lingga (linggacala). It symbolizes pertiwi/predana (the feminine, earth), while the adjacent arca pedestal confirms a lost deity statue once stood here. A classic Hindu-Buddhist cosmic-union site.",
+    images: [
+      "https://images.unsplash.com/photo-1715704170964-fbd0a6ff3e2a?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1625639385016-1c2eca2af763?crop=entropy&cs=srgb&fm=jpg&q=85",
+    ],
+    brt: {
+      corridor: "Corridor 6 (Undip Tembalang – Unnes)",
+      nearestStop: "Halte Pedalangan / Banyumanik",
+      walkDistance: "±600 m to Masjid Al-Hudda",
+      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
+    },
+  },
+  {
+    id: "lingga-sukolilo-pleburan",
+    name: "Lingga Headstones at Makam Sukolilo",
+    classification: "ODCB — Lingga Headstones & Candi Stone Cluster",
+    category: "lingga",
+    era: "8th–10th century CE",
+    century: "8-10",
+    kingdom: "Mataram Kuno",
+    coordinates: { lat: -7.0082, lng: 110.4203 },
+    address:
+      "Sukolilo Public Cemetery, Pleburan Village, South Semarang District, Semarang City",
+    locationNote: "Verified area — multiple interrelated artefacts on site.",
+    history:
+      "At the heart of Sukolilo cemetery stands the venerated tomb of Kyai Sukolilo flanked by two graves built from candi stones. Scattered across the cemetery, numerous andesite linggas serve as grave markers alongside fragmented temple building stones.",
+    significance:
+      "The density of andesite lingga headstones combined with authentic candi masonry near Kyai Sukolilo's grave classifies this site as a Mataram-era temple complex that was later converted — the clearest evidence of adaptive reuse at urban scale in central Semarang.",
+    images: [
+      "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&q=85",
+    ],
+    brt: {
+      corridor: "Corridor 2 (Terboyo – Sisemut)",
+      nearestStop: "Halte Pleburan / Undip Pleburan",
+      walkDistance: "±400 m to Sukolilo cemetery",
+      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
+    },
+  },
+  {
+    id: "yoni-don-bosco",
+    name: "Yoni at SMA Don Bosco",
+    classification: "ODCB — Majapahit-era Yoni (Kala-makara Carving)",
+    category: "yoni",
+    era: "13th–15th century CE",
+    century: "13-15",
+    kingdom: "Majapahit",
+    coordinates: { lat: -7.0051, lng: 110.4087 },
+    address:
+      "SMA Don Bosco, Gajah Mungkur District, Semarang City, Central Java",
+    locationNote:
+      "Verified exact location — immediately right of the school's front gate.",
+    history:
+      "Unlike most heritage artefacts kept in museums, this exceptionally well-preserved yoni stands on the grounds of SMA Don Bosco. Measuring 78 cm high, 85 cm wide, and 130 cm long (including its spout), the yoni retains its complete body, intact spout, and finely detailed ornamental carvings — including a rare naga motif.",
+    significance:
+      "The kala-makara carving style unmistakably dates this yoni to the Majapahit era. Its multiple historical relocations reflect the common post-collapse practice where locals and new rulers moved sacred objects to protect them from war and natural disaster.",
+    images: [
+      "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    ],
+    brt: {
+      corridor: "Corridor 3 (Pelabuhan Tanjung Emas – Elizabeth)",
+      nearestStop: "Halte Gajah Mungkur / RS Elizabeth",
+      walkDistance: "±700 m to SMA Don Bosco",
+      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
+    },
+  },
+  {
+    id: "makam-dowo-sumurrejo",
+    name: "Makam Dowo — Majapahit Sun-Motif Headstone & Lingga",
+    classification: "ODCB — Majapahit Headstone + Repurposed Lingga",
+    category: "nisan",
+    era: "13th–15th century CE",
+    century: "13-15",
+    kingdom: "Majapahit",
+    coordinates: { lat: -7.0796, lng: 110.4151 },
+    address:
+      "Jl. Sumur Gn., Sumurrejo, Gunungpati District, Semarang City, Central Java",
+    locationNote:
+      "Verified location — climb several steps to reach the pendopo.",
+    history:
+      "A sacred complex set within residential surroundings, Makam Dowo preserves two ancient graves inside a pendopo pavilion. Visitors ascend stone steps to reach two andesite relics draped in white cloth: a Majapahit-era headstone bearing the distinctive sun-motif carving, and a repurposed lingga serving as a second grave marker.",
+    significance:
+      "The sun-motif headstone is a strong Majapahit cultural indicator, while the adjacent lingga confirms long-term stratification of belief at the site. Village elders Mbah Nawawi and Mbah Asy'hari rest here; the white cloth tradition reflects local respect for the deceased, and the site remains an active pilgrimage destination.",
+    images: [
+      "https://images.unsplash.com/photo-1625639385016-1c2eca2af763?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&q=85",
+    ],
+    brt: {
+      corridor: "Corridor 7 (Unnes – Balaikota)",
+      nearestStop: "Halte Sumurrejo / Unnes",
+      walkDistance: "±800 m to Makam Dowo pendopo",
+      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
     },
   },
 ];
 
-// ==== TEAM PROFILE — CLASS X-8 SMA N 5 SEMARANG ====
+// ==== TEAM PROFILE — SMA N 5 Semarang Research Team ====
 export const teamMembers = [
   {
     id: 1,
     name: "Bimantara Arya K.",
-    role: "Team Leader & Archaeological Researcher",
+    role: "Team Leader & Archaeological Field Researcher",
     age: 16,
-    school: "SMA Negeri 5 Semarang — Kelas X-8",
+    school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Kurator naskah historis, penulis narasi Abad Mataram Kuno untuk situs Candi Tugu & Pragota.",
+      "Lead historical content curator, Mataram-era narrative author for the Sentono, Kedungpane, and Giriloyo lingga sites.",
     photo:
-      "https://images.unsplash.com/photo-1624731557197-9c76e46ef18b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxpbmRvbmVzaWFuJTIwc3R1ZGVudCUyMHRlYW0lMjBwb3J0cmFpdCUyMGhpZ2glMjBzY2hvb2x8ZW58MHx8fHwxNzg4NjcyOTQ2fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1624731557197-9c76e46ef18b?crop=entropy&cs=srgb&fm=jpg&q=85",
     contact: {
       email: "bimantara.arya@sman5-smg.sch.id",
       instagram: "@bima.heritage",
@@ -257,11 +289,11 @@ export const teamMembers = [
     name: "Anindya Putri Maharani",
     role: "Historical Content Specialist & GIS Mapper",
     age: 16,
-    school: "SMA Negeri 5 Semarang — Kelas X-8",
+    school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Pemetaan koordinat presisi ODCB Semarang dengan QGIS; kontributor konten sejarah abad 7–13 M.",
+      "GIS coordinate verification for all nine ODCB sites; content contributor on Mataram & Majapahit chronology.",
     photo:
-      "https://images.unsplash.com/photo-1618371947323-9f885ca22e81?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHw0fHxpbmRvbmVzaWFuJTIwc3R1ZGVudCUyMHRlYW0lMjBwb3J0cmFpdCUyMGhpZ2glMjBzY2hvb2x8ZW58MHx8fHwxNzg4NjcyOTQ2fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1618371947323-9f885ca22e81?crop=entropy&cs=srgb&fm=jpg&q=85",
     contact: {
       email: "anindya.putri@sman5-smg.sch.id",
       instagram: "@nindy.gisscape",
@@ -273,11 +305,11 @@ export const teamMembers = [
     name: "Raditya Faiz Nugroho",
     role: "Full-Stack Developer & Transport Route Integrator",
     age: 15,
-    school: "SMA Negeri 5 Semarang — Kelas X-8",
+    school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Membangun peta interaktif Leaflet, integrasi deep-link Grab/Gojek, serta pipeline data JSON modular.",
+      "Built the interactive Leaflet map, Grab/Gojek deep-link integration, and modular JSON data pipeline.",
     photo:
-      "https://images.unsplash.com/photo-1594923544727-8794d5914331?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwxfHxpbmRvbmVzaWFuJTIwc3R1ZGVudCUyMHRlYW0lMjBwb3J0cmFpdCUyMGhpZ2glMjBzY2hvb2x8ZW58MHx8fHwxNzg4NjcyOTQ2fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1594923544727-8794d5914331?crop=entropy&cs=srgb&fm=jpg&q=85",
     contact: {
       email: "raditya.faiz@sman5-smg.sch.id",
       instagram: "@radit.devs",
@@ -289,11 +321,11 @@ export const teamMembers = [
     name: "Nabila Sekar Kirana",
     role: "UI/UX Designer & Media Curator",
     age: 16,
-    school: "SMA Negeri 5 Semarang — Kelas X-8",
+    school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Desainer visual bertema parchment royal (maroon-emas), kurator foto & tata letak profil ODCB.",
+      "Visual designer of the parchment-royal theme (maroon & antique gold), photo curator & layout lead for ODCB profiles.",
     photo:
-      "https://images.unsplash.com/photo-1618371947078-e6a83940f8cd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwzfHxpbmRvbmVzaWFuJTIwc3R1ZGVudCUyMHRlYW0lMjBwb3J0cmFpdCUyMGhpZ2glMjBzY2hvb2x8ZW58MHx8fHwxNzg4NjcyOTQ2fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1618371947078-e6a83940f8cd?crop=entropy&cs=srgb&fm=jpg&q=85",
     contact: {
       email: "nabila.sekar@sman5-smg.sch.id",
       instagram: "@sekar.designs",
@@ -302,7 +334,6 @@ export const teamMembers = [
   },
 ];
 
-// ==== HELPER: Build ride-hailing deep-links ====
 export const buildGrabLink = (lat, lng, name) =>
   `https://grab.com/id/transport/?dropOffLatitude=${lat}&dropOffLongitude=${lng}&dropOffAddress=${encodeURIComponent(
     name
