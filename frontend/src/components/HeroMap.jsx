@@ -84,7 +84,7 @@ const SiteDrawer = ({ site, onClose, onFullDetail }) => {
         {/* Hero image */}
         <div
           className="h-56 w-full bg-cover bg-center relative"
-          style={{ backgroundImage: `url(${site.images[0]})` }}
+          style={{ backgroundImage: `url(${site.photos[0].src})` }}
         >
           <div className="absolute inset-0 bg-gradient-to-t from-[#2C1810]/95 via-[#2C1810]/40 to-transparent" />
           <div className="absolute bottom-4 left-6 right-16">

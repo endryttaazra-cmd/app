@@ -17,6 +17,41 @@
     animation: slide-in-right 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ---------- Gallery Wall & Photo Frames ---------- */
+.gallery-wall {
+    background-image:
+        radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, #F9F5EC, #F2ECE0, #F9F5EC);
+    background-size: 22px 22px, 100% 100%;
+}
+.frame-gold {
+    background:
+        linear-gradient(135deg, #8C6D1F 0%, #E6C66B 18%, #C5A059 40%, #F4D57A 55%, #B08A3A 75%, #D4AF37 100%);
+    border: 2px solid #5A4414;
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 245, 210, 0.55),
+        inset 0 0 0 5px #8C6D1F,
+        0 18px 40px rgba(44, 24, 16, 0.35);
+}
+.frame-matte {
+    background: #FFFDF9;
+    border: 1px solid #C5A059;
+    box-shadow: inset 0 0 0 1px rgba(122, 28, 28, 0.08), inset 0 6px 14px rgba(44, 24, 16, 0.12);
+}
+.brass-plate {
+    background: linear-gradient(180deg, #F4D57A 0%, #C5A059 60%, #B08A3A 100%);
+    border: 1px solid #5A4414;
+    border-radius: 3px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+@keyframes frame-rise {
+    from { opacity: 0; transform: translateY(26px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.site-frame-enter {
+    animation: frame-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* ---------- Leaflet Custom Pin ---------- */
 .custom-signal-pin {
     background: transparent !important;

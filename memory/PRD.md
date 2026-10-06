@@ -26,7 +26,18 @@ Interactive academic competition website by Class X-8 SMA N 5 Semarang on ancien
 - Site drawer with slide-in animation, photo carousel per card
 - SFX events on pin click, hover, filter select, drawer open/close
 
+## Update (Jun 2026) — ODCB Section Redesign per User Mockup
+- ODCB catalog is now a **gallery of gold photo frames** (`SitesGrid.jsx` → `SiteFrame`); clicking a frame opens `SiteDetailModal.jsx` (full-screen overlay, ESC/X/backdrop closes)
+- Modal layout follows the hand-drawn mockup: Title box · Background/History/Location · Excavation/Field Research/Interview/Analysis · Community Hub · Call (tel: link) · Credit | 2×2 multi-angle photo grid (lightbox with prev/next) · "Go to Gojek" + Grab + Google Maps · BRT route box | right sidebar **Measurement Tools** (`MeasurementTool.jsx`: cm/in/ft toggle, H/W/L, compare-with-object bar chart, virtual ruler slider)
+- `sitesData.js` schema extended per site: `photos[{src, angle}]` (4 angles), `dimensions{height,width,length,estimated,note}`, `research{excavation,fieldResearch,interview,analysis}`, `community{name,role,phone}`, `credits[]`
+- Map drawer "Full Site Details" now opens the modal directly
+- Placeholders still in use: photos (Unsplash/Pexels), community phone numbers (+62 812-0000-000X), estimated dimensions except Don Bosco yoni (78×85×130 cm measured)
+
 ## Prioritized Backlog
+- P1: Replace placeholder site photos (4 angles/site) with real field documentation from user → edit `photos` in sitesData.js
+- P1: Replace placeholder community phone numbers & confirm caretaker names → `community` in sitesData.js
+- P1: Fill real H/W/L measurements (currently estimated except Don Bosco) → `dimensions` in sitesData.js
+- P1: Exact BRT stops & Gojek pickup points per site (user to send)
 - P1: Replace placeholder team photos/names with real X-8 data
 - P1: Add real audio files (parchment slide, gamelan chime) — currently Web Audio API synthesis
 - P2: Bilingual toggle (ID/EN)

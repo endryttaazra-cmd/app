@@ -1,175 +1,65 @@
 import { useMemo, useState, useEffect } from "react";
-import { sites, siteCategories, centuryFilters, buildGrabLink, buildGojekLink, buildGoogleMapsLink } from "@/data/sitesData";
+import { sites, siteCategories, centuryFilters } from "@/data/sitesData";
 import { useSfxContext } from "@/context/SfxContext";
-import { MapPin, Bus, ExternalLink, ChevronLeft, ChevronRight, ScrollText, Landmark } from "lucide-react";
+import { ScrollText, Landmark, Images, MousePointerClick } from "lucide-react";
+import { SiteDetailModal } from "@/components/SiteDetailModal";
 
 const CATEGORY_STYLES = {
-  lingga: { bg: "#7A1C1C", text: "#F4D57A", border: "#D4AF37" },
-  yoni: { bg: "#1F5F5B", text: "#FFFFFF", border: "#A3E0DC" },
-  "watu-lumpang": { bg: "#8C6D1F", text: "#FFFFFF", border: "#F2ECE0" },
-  nisan: { bg: "#4A3B32", text: "#FFFFFF", border: "#C5A059" },
+  lingga: { bg: "#7A1C1C", text: "#F4D57A" },
+  yoni: { bg: "#1F5F5B", text: "#FFFFFF" },
+  "watu-lumpang": { bg: "#8C6D1F", text: "#FFFFFF" },
+  nisan: { bg: "#4A3B32", text: "#FFFFFF" },
 };
 
-const PhotoCarousel = ({ images, siteId }) => {
-  const [i, setI] = useState(0);
+const SiteFrame = ({ site, onOpen, index }) => {
   const { play } = useSfxContext();
+  const cat = CATEGORY_STYLES[site.category];
   return (
-    <div className="relative h-56 sm:h-64 overflow-hidden bg-[#2C1810]">
-      {images.map((src, idx) => (
-        <img
-          key={idx}
-          src={src}
-          alt=""
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-            idx === i ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      ))}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#2C1810]/70 via-transparent" />
-      {images.length > 1 && (
-        <>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              play("click");
-              setI((v) => (v - 1 + images.length) % images.length);
-            }}
-            className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#F9F5EC]/85 hover:bg-[#F9F5EC] text-[#7A1C1C] flex items-center justify-center backdrop-blur-sm"
-            data-testid={`carousel-prev-${siteId}`}
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              play("click");
-              setI((v) => (v + 1) % images.length);
-            }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#F9F5EC]/85 hover:bg-[#F9F5EC] text-[#7A1C1C] flex items-center justify-center backdrop-blur-sm"
-            data-testid={`carousel-next-${siteId}`}
-          >
-            <ChevronRight size={16} />
-          </button>
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-            {images.map((_, idx) => (
-              <span
-                key={idx}
-                className={`h-1.5 rounded-full transition-all ${
-                  idx === i ? "w-6 bg-[#C5A059]" : "w-1.5 bg-[#F9F5EC]/60"
-                }`}
-              />
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-  );
-};
-
-const SiteCard = ({ site, focused }) => {
-  const { play } = useSfxContext();
-  const catStyle = CATEGORY_STYLES[site.category];
-
-  return (
-    <article
+    <button
       id={`site-${site.id}`}
-      data-testid={`site-card-${site.id}`}
-      className={`group relative rounded-2xl overflow-hidden bg-[#FFFDF9] border-2 transition-all duration-500 ${
-        focused
-          ? "border-[#C5A059] shadow-[0_20px_50px_rgba(197,160,89,0.4)] scale-[1.01]"
-          : "border-[#7A1C1C]/15 hover:border-[#C5A059] hover:shadow-[0_20px_40px_rgba(122,28,28,0.15)] hover:-translate-y-1"
-      }`}
+      data-testid={`site-frame-${site.id}`}
+      onClick={() => {
+        play("open");
+        onOpen(site);
+      }}
       onMouseEnter={() => play("hover")}
+      style={{ animationDelay: `${index * 70}ms` }}
+      className="group text-left site-frame-enter focus:outline-none focus-visible:ring-4 focus-visible:ring-[#C5A059]"
     >
-      <PhotoCarousel images={site.images} siteId={site.id} />
-
-      <div className="p-6 space-y-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex-1">
+      <div className="relative p-3 sm:p-4 rounded-sm frame-gold shadow-[0_18px_40px_rgba(44,24,16,0.35)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[-0.6deg]">
+        <div className="frame-matte p-2 sm:p-3">
+          <div className="relative aspect-[4/5] overflow-hidden bg-[#2C1810]">
+            <img
+              src={site.photos[0].src}
+              alt={site.name}
+              loading="lazy"
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2C1810]/70 via-transparent to-transparent" />
             <span
-              className="inline-block px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-widest mb-2 border"
-              style={{
-                backgroundColor: catStyle.bg,
-                color: catStyle.text,
-                borderColor: catStyle.border,
-              }}
+              className="absolute top-3 left-3 px-2 py-1 rounded-sm font-mono text-[9px] uppercase tracking-widest"
+              style={{ backgroundColor: cat.bg, color: cat.text }}
             >
-              {site.classification}
+              {site.category.replace("-", " ")}
             </span>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2C1810] leading-tight">
-              {site.name}
-            </h3>
-          </div>
-          <span className="shrink-0 px-2.5 py-1 rounded-md bg-[#F2ECE0] border border-[#C5A059]/50 font-mono text-[10px] font-bold text-[#7A1C1C] tracking-wider">
-            {site.era}
-          </span>
-        </div>
-
-        <p className="text-sm text-[#3E322B] leading-relaxed line-clamp-4">
-          {site.history}
-        </p>
-
-        <div className="rounded-lg bg-[#F9F5EC] border border-[#C5A059]/30 p-3 space-y-1.5">
-          <div className="flex items-start gap-2">
-            <MapPin size={13} className="text-[#7A1C1C] mt-0.5 shrink-0" />
-            <div className="text-xs text-[#3E322B] leading-relaxed">
-              <p>{site.address}</p>
-              <p className="font-mono text-[10px] text-[#8C6D1F] mt-0.5">
-                {site.coordinates.lat.toFixed(4)}° S, {site.coordinates.lng.toFixed(4)}° E
-              </p>
-              <p className="italic text-[10px] text-[#5A4A42] mt-0.5">
-                {site.locationNote}
-              </p>
+            <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#2C1810]/70 text-[#F4D57A] font-mono text-[9px]">
+              <Images size={10} /> {site.photos.length}
+            </span>
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#F9F5EC]/95 text-[#7A1C1C] font-serif font-bold text-xs px-4 py-2 shadow-lg">
+                <MousePointerClick size={13} /> Open Site Data
+              </span>
             </div>
           </div>
         </div>
-
-        <div className="rounded-lg bg-[#7A1C1C]/5 border border-[#7A1C1C]/15 p-3">
-          <div className="flex items-center gap-2 text-xs text-[#5B1212] font-semibold mb-1.5">
-            <Bus size={13} /> Trans Semarang BRT
-          </div>
-          <p className="text-xs text-[#3E322B]">
-            <span className="font-mono text-[10px] text-[#8C6D1F]">
-              {site.brt.corridor}
-            </span>{" "}
-            — Nearest stop: <b>{site.brt.nearestStop}</b> ({site.brt.walkDistance})
+        <div className="mt-3 mx-auto w-[88%] brass-plate px-3 py-2 text-center">
+          <p className="font-serif font-bold text-[#2C1810] text-sm sm:text-base leading-tight line-clamp-2">
+            {site.name}
           </p>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 pt-2">
-          <a
-            href={buildGrabLink(site.coordinates.lat, site.coordinates.lng, site.name)}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => play("click")}
-            data-testid={`card-grab-${site.id}`}
-            className="text-center text-[11px] font-bold py-2 rounded-lg bg-[#00B14F] text-white hover:bg-[#008F3F] flex items-center justify-center gap-1 transition-colors"
-          >
-            Grab <ExternalLink size={10} />
-          </a>
-          <a
-            href={buildGojekLink(site.coordinates.lat, site.coordinates.lng, site.name)}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => play("click")}
-            data-testid={`card-gojek-${site.id}`}
-            className="text-center text-[11px] font-bold py-2 rounded-lg bg-[#0C6B39] text-white hover:bg-[#075027] flex items-center justify-center gap-1 transition-colors"
-          >
-            Gojek <ExternalLink size={10} />
-          </a>
-          <a
-            href={buildGoogleMapsLink(site.coordinates.lat, site.coordinates.lng)}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => play("click")}
-            data-testid={`card-gmaps-${site.id}`}
-            className="text-center text-[11px] font-bold py-2 rounded-lg border-2 border-[#7A1C1C]/40 text-[#7A1C1C] hover:bg-[#7A1C1C] hover:text-[#F4D57A] flex items-center justify-center gap-1 transition-colors"
-          >
-            Maps <ExternalLink size={10} />
-          </a>
+          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#4A3B32]/80 mt-1">{site.era}</p>
         </div>
       </div>
-    </article>
+    </button>
   );
 };
 
@@ -177,31 +67,30 @@ export const SitesGrid = ({ focusId, onFocusHandled }) => {
   const { play } = useSfxContext();
   const [category, setCategory] = useState("all");
   const [century, setCentury] = useState("all");
+  const [openSite, setOpenSite] = useState(null);
 
   useEffect(() => {
-    if (focusId) {
-      const el = document.getElementById(`site-${focusId}`);
-      if (el) {
-        setTimeout(() => {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
-          onFocusHandled();
-        }, 60);
-      }
+    if (!focusId) return;
+    const site = sites.find((s) => s.id === focusId);
+    if (site) {
+      document.getElementById("situs")?.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => setOpenSite(site), 350);
     }
+    onFocusHandled();
   }, [focusId, onFocusHandled]);
 
-  const filtered = useMemo(() => {
-    return sites.filter((s) => {
-      const okCat = category === "all" || s.category === category;
-      const okCent = century === "all" || s.century === century;
-      return okCat && okCent;
-    });
-  }, [category, century]);
+  const filtered = useMemo(
+    () =>
+      sites.filter(
+        (s) => (category === "all" || s.category === category) && (century === "all" || s.century === century)
+      ),
+    [category, century]
+  );
 
   return (
     <section
       id="situs"
-      className="relative py-20 sm:py-28 bg-gradient-to-b from-[#F9F5EC] via-[#F2ECE0] to-[#F9F5EC]"
+      className="relative py-20 sm:py-28 bg-gradient-to-b from-[#F9F5EC] via-[#F2ECE0] to-[#F9F5EC] gallery-wall"
       data-testid="sites-grid-section"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -213,13 +102,13 @@ export const SitesGrid = ({ focusId, onFocusHandled }) => {
             Looking Back Through <span className="italic text-[#7A1C1C]">the Corridor of ODCB Time</span>
           </h2>
           <p className="text-base sm:text-lg text-[#5A4A42] leading-relaxed">
-            A compilation of Suspected Cultural Heritage Objects across Semarang —
-            from Lingga Yoni and Offering Pedestals to the one-footed Ganesha statue.
+            A gallery of Suspected Cultural Heritage Objects across Semarang. Click any framed photo
+            to open the full site dossier — history, field research, multi-angle photos, routes, and
+            interactive measurement tools.
           </p>
         </div>
 
-        {/* Filters */}
-        <div className="space-y-4 mb-10">
+        <div className="space-y-4 mb-12">
           <div className="flex flex-wrap gap-2">
             {siteCategories.map((c) => (
               <button
@@ -263,18 +152,18 @@ export const SitesGrid = ({ focusId, onFocusHandled }) => {
         {filtered.length === 0 ? (
           <div className="text-center py-20 rounded-2xl border-2 border-dashed border-[#C5A059]/50 bg-[#FFFDF9]/50">
             <ScrollText className="mx-auto mb-3 text-[#8C6D1F]" size={32} />
-            <p className="font-serif text-lg text-[#5B1212]">
-              No sites match the selected filter.
-            </p>
+            <p className="font-serif text-lg text-[#5B1212]">No sites match the selected filter.</p>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7">
-            {filtered.map((s) => (
-              <SiteCard key={s.id} site={s} focused={focusId === s.id} />
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-8 lg:gap-10" data-testid="site-frames-grid">
+            {filtered.map((s, i) => (
+              <SiteFrame key={s.id} site={s} index={i} onOpen={setOpenSite} />
             ))}
           </div>
         )}
       </div>
+
+      <SiteDetailModal site={openSite} onClose={() => setOpenSite(null)} />
     </section>
   );
 };

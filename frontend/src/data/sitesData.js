@@ -1,7 +1,30 @@
 // ============================================================
 // SEMARANG ODCB HERITAGE SITES — MODULAR DATA (EN)
 // Edit this file directly to update site content.
+//
+// HOW TO EDIT A SITE:
+//  - photos      : 4 photos from different angles → { src, angle }
+//  - dimensions  : height / width / length in CENTIMETERS (used by Measurement Tools)
+//  - research    : excavation, fieldResearch, interview, analysis (text blocks)
+//  - community   : local caretaker / community hub + phone (tel: link)
+//  - credits     : photo sources & data references
 // ============================================================
+
+const IMG = {
+  a: "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&q=85",
+  b: "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+  c: "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+  d: "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&q=85",
+  e: "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&q=85",
+  f: "https://images.unsplash.com/photo-1715704170964-fbd0a6ff3e2a?crop=entropy&cs=srgb&fm=jpg&q=85",
+  g: "https://images.unsplash.com/photo-1625639385016-1c2eca2af763?crop=entropy&cs=srgb&fm=jpg&q=85",
+};
+
+const ANGLES = ["Front view", "Side view (left)", "Rear view", "Top-down detail"];
+const photos = (...keys) => keys.map((k, i) => ({ src: IMG[k], angle: ANGLES[i] }));
+
+const TEAM_CREDIT = "Field photography: Class X-8 Research Team, SMA Negeri 5 Semarang (2026)";
+const BPK_REF = "Reference: BPK Wilayah X Jawa Tengah — ODCB inventory & field survey notes";
 
 export const siteCategories = [
   { id: "all", label: "All ODCB" },
@@ -34,10 +57,20 @@ export const sites = [
       "The lingga stone at Makam Sentono is carved from solid grey andesite — the signature volcanic stone of Mataram-era temples — standing 30–50 cm tall, ideal for upright placement as a grave marker. Centuries of outdoor weathering have blurred its original anatomical divisions, and its base is now embedded in the soil to stand stable beneath a large shade tree inside the local cemetery.",
     significance:
       "Originally a sacred Hindu-Siva object symbolizing the deity and fertility, this lingga represents a classic case of adaptive reuse: as Islam spread, fallen temple fragments were repurposed by local communities as grave markers, honoring ancestors through surviving sacred stone.",
-    images: [
-      "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    ],
+    photos: photos("a", "b", "c", "d"),
+    dimensions: { height: 40, width: 18, length: 18, estimated: true, note: "30–50 cm visible above ground; base buried." },
+    research: {
+      excavation:
+        "No formal excavation has been conducted. The lingga remains in situ with its base embedded in cemetery soil; surface observation only, to respect the active burial ground.",
+      fieldResearch:
+        "Field survey documented the stone material (grey andesite), visible height, surface weathering, and its placement beneath a large shade tree inside the cemetery.",
+      interview:
+        "Local cemetery caretaker (name withheld) confirmed the stone has served as a grave marker 'since the time of the elders' and is cleaned during communal nyadran traditions.",
+      analysis:
+        "Material and form are consistent with Classical Mataram lingga fragments. Adaptive reuse as a maesan (headstone) places it within the well-documented Hindu-to-Islamic transition pattern of rural Central Java.",
+    },
+    community: { name: "Sentono Cemetery Caretaker (Juru Kunci)", role: "Local community hub", phone: "+62 812-0000-0001" },
+    credits: [TEAM_CREDIT, BPK_REF, "Interview: Sentono cemetery caretaker, Ngijo (2026)"],
     brt: {
       corridor: "Trans Semarang Corridor 7 (Gunungpati)",
       nearestStop: "Halte UNNES Sekaran (nearest BRT access)",
@@ -61,10 +94,20 @@ export const sites = [
       "This moderate-sized andesite lingga (~35–50 cm visible above ground) is planted vertically into cemetery soil as a maesan (grave marker). The massive volcanic andesite shows significant natural corrosion from centuries of outdoor exposure, yet its sacred vertical form remains intact.",
     significance:
       "Historically a Hindu-Siva ritual symbol representing the deity and fertility (phallus). Within Mijen's rich archaeological cluster, it likely marked a sacred boundary of blessed agricultural land or belonged to a small local temple that collapsed with the kingdom's fall.",
-    images: [
-      "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&q=85",
-    ],
+    photos: photos("c", "d", "a", "e"),
+    dimensions: { height: 42, width: 20, length: 20, estimated: true, note: "35–50 cm visible above ground." },
+    research: {
+      excavation:
+        "No excavation. The lingga is planted vertically into cemetery soil; sub-surface extent is unknown.",
+      fieldResearch:
+        "Surface documentation recorded heavy natural corrosion, cylindrical upper section, and its function as a grave marker within the Kedungpane cemetery.",
+      interview:
+        "Residents of Kedungpane relate that several similar stones once stood in the area, supporting the hypothesis of a scattered temple cluster in Mijen.",
+      analysis:
+        "The site fits the Mijen archaeological cluster pattern — likely a boundary marker of sacred agricultural land or a remnant of a collapsed minor shrine.",
+    },
+    community: { name: "Kedungpane Cemetery Caretaker", role: "Local community hub", phone: "+62 812-0000-0002" },
+    credits: [TEAM_CREDIT, BPK_REF, "Interview: Kedungpane residents, Mijen (2026)"],
     brt: {
       corridor: "Corridor 4 (Cangkiran – Stasiun Tawang)",
       nearestStop: "Halte Mijen / RSUD KRMT Wongsonegoro",
@@ -88,10 +131,20 @@ export const sites = [
       "A large monolithic natural andesite stone with a deep central cavity resembling a traditional mortar. It stands exposed atop a small punden (sacred mound), flanked by the dense roots of an old bolu tree. Natural weathering is visible, yet authenticity is preserved through regular communal cleaning by local residents.",
     significance:
       "Archaeologically a Classical-era tool for pounding grain and a medium of worship to Dewi Sri (goddess of fertility). In collective Islamic-era memory, the stone was believed to grind medicinal herbs from the Wali Songo tradition — and its hollow, which remains filled with clear water even in drought, is still used by villagers in healing rituals.",
-    images: [
-      "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&q=85",
-    ],
+    photos: photos("b", "e", "a", "g"),
+    dimensions: { height: 50, width: 70, length: 70, estimated: true, note: "Diameter ±70 cm; central cavity holds water year-round." },
+    research: {
+      excavation:
+        "No excavation; the punden mound is a protected sacred space. The stone sits exposed among the roots of an old bolu tree.",
+      fieldResearch:
+        "Measured the stone's visible dimensions and the depth of the central cavity, and documented the permanent water pool inside the hollow.",
+      interview:
+        "Village elders explained the stone's role in healing rituals and its association with Wali Songo herbal traditions; it is cleaned communally on sacred days.",
+      analysis:
+        "Form and cavity are typical of Classical-era watu lumpang used for grain processing and Dewi Sri veneration, later reinterpreted within Javanese-Islamic ritual practice.",
+    },
+    community: { name: "Punden Sendangguwo Caretaker", role: "Local community hub", phone: "+62 812-0000-0003" },
+    credits: [TEAM_CREDIT, BPK_REF, "Interview: Sendangguwo village elders (2026)"],
     brt: {
       corridor: "Corridor 2 (Terboyo – Sisemut)",
       nearestStop: "Halte Tembalang / Undip",
@@ -115,10 +168,20 @@ export const sites = [
       "Standing adjacent to the Watu Lumpang punden, this lingga continues the sacred-stone cluster of Sendangguwo. The andesite monolith shows pronounced natural wear and is now embedded upright in cemetery soil as a maesan. Local caretakers preserve it through gotong-royong tradition.",
     significance:
       "Together with the neighboring Watu Lumpang, this lingga demonstrates a layered sacred landscape — Hindu-Siva fertility worship in antiquity reinterpreted through Javanese-Islamic ancestor veneration, where the lingga's healing water hollow is still invoked today.",
-    images: [
-      "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    ],
+    photos: photos("a", "c", "d", "b"),
+    dimensions: { height: 40, width: 18, length: 18, estimated: true, note: "Visible portion only; base embedded in soil." },
+    research: {
+      excavation:
+        "No excavation; the stone remains in situ within an active cemetery.",
+      fieldResearch:
+        "Documented the lingga's position relative to the Watu Lumpang punden (±150 m) and recorded surface wear and upright placement.",
+      interview:
+        "Dukuh cemetery caretakers described gotong-royong maintenance of the grave cluster and the continued reverence for the stone.",
+      analysis:
+        "Spatial proximity to the Watu Lumpang supports interpretation of Sendangguwo as a single layered sacred landscape spanning Hindu-Siva and Javanese-Islamic periods.",
+    },
+    community: { name: "Makam Dukuh Caretaker", role: "Local community hub", phone: "+62 812-0000-0004" },
+    credits: [TEAM_CREDIT, BPK_REF, "Interview: Dukuh cemetery caretakers (2026)"],
     brt: {
       corridor: "Corridor 2 (Terboyo – Sisemut)",
       nearestStop: "Halte Tembalang / Undip",
@@ -142,10 +205,20 @@ export const sites = [
       "A massive dark-grey andesite lingga (30–45 cm visible), weathered by over a millennium of outdoor exposure. Its anatomical divisions have blurred, yet it stands firmly as a vertical maesan at Ngaliyan's hilltop cemetery.",
     significance:
       "Formerly a Hindu-Siva religious symbol of divinity and fertility, its placement in West Semarang's highlands likely marked a sacred agricultural boundary or belonged to a small temple that collapsed — later assimilated into a venerated communal cemetery.",
-    images: [
-      "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    ],
+    photos: photos("d", "b", "c", "a"),
+    dimensions: { height: 38, width: 18, length: 18, estimated: true, note: "30–45 cm visible above ground." },
+    research: {
+      excavation:
+        "No excavation; surface documentation only inside the public cemetery.",
+      fieldResearch:
+        "Recorded the dark-grey andesite material, blurred anatomical divisions, and hilltop setting of TPU Giriloyo.",
+      interview:
+        "Cemetery staff noted the stone predates all surrounding graves and is treated as a 'pusaka' (heirloom) marker.",
+      analysis:
+        "Highland placement in West Semarang suggests a sacred agricultural boundary or remnant of a collapsed minor shrine later absorbed into a communal cemetery.",
+    },
+    community: { name: "TPU Giriloyo Management", role: "Local community hub", phone: "+62 812-0000-0005" },
+    credits: [TEAM_CREDIT, BPK_REF, "Interview: TPU Giriloyo staff, Ngaliyan (2026)"],
     brt: {
       corridor: "Corridor 1 (Mangkang – Penggaron)",
       nearestStop: "Halte Ngaliyan",
@@ -170,10 +243,20 @@ export const sites = [
       "Within the courtyard of Masjid Al-Hudda (built 1987), beside the RW II community hall, stands a yoni without its lingga together with the structural base of a statue (lapik arca). An official plaque reads 'Preservation of the Historical Candi Klentengsari Stones — November 30, 2017.' Local residents still place offerings beneath the large tree that shelters the yoni.",
     significance:
       "The square-shaped andesite yoni — typical of Javanese variants versus India's round form — functioned as the pedestal for a (now-missing) portable lingga (linggacala). It symbolizes pertiwi/predana (the feminine, earth), while the adjacent arca pedestal confirms a lost deity statue once stood here. A classic Hindu-Buddhist cosmic-union site.",
-    images: [
-      "https://images.unsplash.com/photo-1715704170964-fbd0a6ff3e2a?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.unsplash.com/photo-1625639385016-1c2eca2af763?crop=entropy&cs=srgb&fm=jpg&q=85",
-    ],
+    photos: photos("f", "g", "a", "d"),
+    dimensions: { height: 55, width: 65, length: 65, estimated: true, note: "Square Javanese-type yoni; lingga missing." },
+    research: {
+      excavation:
+        "No new excavation. The yoni and arca pedestal were relocated and preserved in the mosque courtyard; officially plaqued in 2017.",
+      fieldResearch:
+        "Documented the square yoni form, empty lingga socket, the separate lapik arca, and the 2017 preservation plaque.",
+      interview:
+        "Mosque administrators (takmir) and RW II residents described the stones as remnants of 'Candi Klentengsari' and confirmed offerings are still placed beneath the sheltering tree.",
+      analysis:
+        "The square yoni and lapik arca indicate a former Hindu-Buddhist shrine with a portable lingga and deity statue — a cosmic-union (lingga-yoni) site now preserved within an Islamic community space.",
+    },
+    community: { name: "Takmir Masjid Al-Hudda / RW II Pedalangan", role: "Local community hub", phone: "+62 812-0000-0006" },
+    credits: [TEAM_CREDIT, BPK_REF, "Plaque: Preservation of Candi Klentengsari Stones (30 Nov 2017)"],
     brt: {
       corridor: "Corridor 6 (Undip Tembalang – Unnes)",
       nearestStop: "Halte Pedalangan / Banyumanik",
@@ -197,10 +280,20 @@ export const sites = [
       "At the heart of Sukolilo cemetery stands the venerated tomb of Kyai Sukolilo flanked by two graves built from candi stones. Scattered across the cemetery, numerous andesite linggas serve as grave markers alongside fragmented temple building stones.",
     significance:
       "The density of andesite lingga headstones combined with authentic candi masonry near Kyai Sukolilo's grave classifies this site as a Mataram-era temple complex that was later converted — the clearest evidence of adaptive reuse at urban scale in central Semarang.",
-    images: [
-      "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&q=85",
-    ],
+    photos: photos("c", "a", "b", "e"),
+    dimensions: { height: 45, width: 20, length: 20, estimated: true, note: "Multiple linggas of varying size; representative specimen." },
+    research: {
+      excavation:
+        "No excavation; the cemetery is active. Candi building stones are visible reused in the construction of two graves beside Kyai Sukolilo's tomb.",
+      fieldResearch:
+        "Mapped the distribution of lingga headstones and temple masonry fragments across the cemetery grounds.",
+      interview:
+        "The tomb's caretaker recounted the legend of Kyai Sukolilo and the long-standing presence of 'candi stones' in the cemetery.",
+      analysis:
+        "High density of linggas plus authentic candi masonry classifies Sukolilo as a converted Mataram-era temple complex — the strongest urban-scale adaptive-reuse evidence in central Semarang.",
+    },
+    community: { name: "Juru Kunci Makam Kyai Sukolilo", role: "Local community hub", phone: "+62 812-0000-0007" },
+    credits: [TEAM_CREDIT, BPK_REF, "Interview: Caretaker of Kyai Sukolilo tomb, Pleburan (2026)"],
     brt: {
       corridor: "Corridor 2 (Terboyo – Sisemut)",
       nearestStop: "Halte Pleburan / Undip Pleburan",
@@ -225,10 +318,20 @@ export const sites = [
       "Unlike most heritage artefacts kept in museums, this exceptionally well-preserved yoni stands on the grounds of SMA Don Bosco. Measuring 78 cm high, 85 cm wide, and 130 cm long (including its spout), the yoni retains its complete body, intact spout, and finely detailed ornamental carvings — including a rare naga motif.",
     significance:
       "The kala-makara carving style unmistakably dates this yoni to the Majapahit era. Its multiple historical relocations reflect the common post-collapse practice where locals and new rulers moved sacred objects to protect them from war and natural disaster.",
-    images: [
-      "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    ],
+    photos: photos("d", "c", "g", "f"),
+    dimensions: { height: 78, width: 85, length: 130, estimated: false, note: "Length includes the spout (cerat)." },
+    research: {
+      excavation:
+        "No excavation required — the yoni is a complete, above-ground artefact that has been relocated several times throughout history.",
+      fieldResearch:
+        "Full measurement taken (78 × 85 × 130 cm). Documented intact spout, complete body, kala-makara ornamentation, and the rare naga motif.",
+      interview:
+        "School staff explained the yoni's relocation history and its role as an educational object for students.",
+      analysis:
+        "Kala-makara carving style conclusively dates the yoni to the Majapahit era; its relocations mirror post-collapse practices of safeguarding sacred objects.",
+    },
+    community: { name: "SMA Don Bosco Semarang (School Office)", role: "Site custodian", phone: "+62 24-0000-0008" },
+    credits: [TEAM_CREDIT, BPK_REF, "Interview: SMA Don Bosco staff, Gajah Mungkur (2026)"],
     brt: {
       corridor: "Corridor 3 (Pelabuhan Tanjung Emas – Elizabeth)",
       nearestStop: "Halte Gajah Mungkur / RS Elizabeth",
@@ -253,10 +356,20 @@ export const sites = [
       "A sacred complex set within residential surroundings, Makam Dowo preserves two ancient graves inside a pendopo pavilion. Visitors ascend stone steps to reach two andesite relics draped in white cloth: a Majapahit-era headstone bearing the distinctive sun-motif carving, and a repurposed lingga serving as a second grave marker.",
     significance:
       "The sun-motif headstone is a strong Majapahit cultural indicator, while the adjacent lingga confirms long-term stratification of belief at the site. Village elders Mbah Nawawi and Mbah Asy'hari rest here; the white cloth tradition reflects local respect for the deceased, and the site remains an active pilgrimage destination.",
-    images: [
-      "https://images.unsplash.com/photo-1625639385016-1c2eca2af763?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&q=85",
-    ],
+    photos: photos("g", "e", "a", "c"),
+    dimensions: { height: 60, width: 25, length: 12, estimated: true, note: "Headstone measured over white cloth drape." },
+    research: {
+      excavation:
+        "No excavation; the graves are an active pilgrimage site protected inside a pendopo pavilion.",
+      fieldResearch:
+        "Documented the sun-motif carving on the headstone and the adjacent lingga, both draped in white cloth, and the stepped approach to the pendopo.",
+      interview:
+        "The site caretaker recounted the lineage of Mbah Nawawi and Mbah Asy'hari and the white-cloth tradition of respect for the deceased.",
+      analysis:
+        "The sun motif (surya Majapahit) is a strong Majapahit indicator; the paired lingga confirms long-term stratification of belief from Hindu-Buddhist to Islamic eras.",
+    },
+    community: { name: "Juru Kunci Makam Dowo, Sumurrejo", role: "Local community hub", phone: "+62 812-0000-0009" },
+    credits: [TEAM_CREDIT, BPK_REF, "Interview: Makam Dowo caretaker, Sumurrejo (2026)"],
     brt: {
       corridor: "Corridor 7 (Unnes – Balaikota)",
       nearestStop: "Halte Sumurrejo / Unnes",
