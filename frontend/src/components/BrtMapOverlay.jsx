@@ -56,6 +56,32 @@ const FitRoute = ({ points, trigger }) => {
   return null;
 };
 
+export const AllCorridorsLayer = ({ highlightId }) => (
+  <>
+    {corridors.map((c) => {
+      const dim = highlightId && highlightId !== c.id;
+      return (
+        <Polyline
+          key={`all-${c.id}`}
+          positions={c.stops.map(ll)}
+          pathOptions={{ color: c.color, weight: dim ? 3 : 5, opacity: dim ? 0.25 : 0.8, lineCap: "round", lineJoin: "round" }}
+        >
+          <Tooltip sticky>{c.name}</Tooltip>
+        </Polyline>
+      );
+    })}
+    {corridors.flatMap((c) =>
+      (highlightId && highlightId !== c.id ? [] : c.stops).map((s, j) => (
+        <CircleMarker key={`all-stop-${c.id}-${j}`} center={ll(s)} radius={3} pathOptions={{ color: c.color, weight: 2, fillColor: "#FFFDF9", fillOpacity: 1 }}>
+          <Tooltip direction="top" offset={[0, -4]}>
+            <span className="font-semibold">Halte {s.name}</span> · K{c.id}
+          </Tooltip>
+        </CircleMarker>
+      ))
+    )}
+  </>
+);
+
 export const BrtMapOverlay = ({ site }) => {
   const { origin, position, startStop } = useLocation();
   const overlay = useMemo(() => buildOverlay(site, origin), [site, origin]);

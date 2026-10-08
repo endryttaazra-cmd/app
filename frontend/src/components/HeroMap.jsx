@@ -21,7 +21,8 @@ import {
 } from "@/data/sitesData";
 import { useSfxContext } from "@/context/SfxContext";
 import { useLocation } from "@/context/LocationContext";
-import { BrtMapOverlay, buildOverlay } from "@/components/BrtMapOverlay";
+import { BrtMapOverlay, AllCorridorsLayer, buildOverlay } from "@/components/BrtMapOverlay";
+import { corridors } from "@/data/brtData";
 
 // ---------- Custom Divicon Pin ----------
 const createPinIcon = (active = false) =>
@@ -223,6 +224,8 @@ export const HeroMap = ({ selectedId, onSelect, onOpenFullDetail }) => {
   const { play } = useSfxContext();
   const { origin, originLabel, status, request } = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const [highlightCorridor, setHighlightCorridor] = useState(null);
   const mapRef = useRef(null);
 
   const selectedSite = useMemo(
@@ -311,8 +314,80 @@ export const HeroMap = ({ selectedId, onSelect, onOpenFullDetail }) => {
               <div className="absolute top-4 left-4 z-[500] px-3 py-1.5 rounded-full bg-[#7A1C1C] text-[#F4D57A] font-mono text-[10px] uppercase tracking-widest shadow-lg flex items-center gap-1.5">
                 <MapPin size={12} /> Semarang Region
               </div>
-              <div className="absolute top-4 right-4 z-[500] px-3 py-1.5 rounded-full bg-[#FFFDF9]/90 backdrop-blur border border-[#C5A059] font-mono text-[10px] uppercase tracking-widest text-[#5B1212]">
-                Click pin for details
+              <div className="absolute top-4 right-4 z-[500] flex flex-col items-end gap-2">
+                <div className="px-3 py-1.5 rounded-full bg-[#FFFDF9]/90 backdrop-blur border border-[#C5A059] font-mono text-[10px] uppercase tracking-widest text-[#5B1212]">
+                  Click pin for details
+                </div>
+                <button
+                  onClick={() => {
+                    play(showAll ? "close" : "open");
+                    setShowAll((v) => !v);
+                    setHighlightCorridor(null);
+                  }}
+                  aria-pressed={showAll}
+                  data-testid="toggle-all-corridors"
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 font-mono text-[10px] uppercase tracking-widest shadow-md transition-colors ${
+                    showAll
+                      ? "bg-[#7A1C1C] text-[#F4D57A] border-[#7A1C1C]"
+                      : "bg-[#FFFDF9]/95 text-[#5B1212] border-[#2C1810] hover:bg-[#F2ECE0]"
+                  }`}
+                >
+                  <Bus size={12} /> {showAll ? "Hide BRT corridors" : "Show all BRT corridors"}
+                </button>
+                {showAll && (
+                  <div className="sm:hidden flex flex-wrap justify-end gap-1 max-w-[230px]" data-testid="corridor-legend-mobile">
+                    {corridors.map((c) => (
+                      <button
+                        key={c.id}
+                        onClick={() => {
+                          play("click");
+                          setHighlightCorridor(highlightCorridor === c.id ? null : c.id);
+                        }}
+                        className={`px-2 py-0.5 rounded-full font-mono text-[10px] font-bold text-white border-2 ${
+                          highlightCorridor === c.id ? "border-[#2C1810]" : "border-transparent"
+                        } ${highlightCorridor && highlightCorridor !== c.id ? "opacity-40" : ""}`}
+                        style={{ backgroundColor: c.color }}
+                      >
+                        K{c.id}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {showAll && (
+                  <div
+                    className="hidden sm:block w-[200px] rounded-xl border-2 border-[#2C1810] bg-[#FFFDF9]/95 backdrop-blur shadow-[4px_4px_0_#2C1810] p-2.5"
+                    data-testid="corridor-legend"
+                  >
+                    <p className="font-mono text-[9px] uppercase tracking-widest text-[#8C6D1F] mb-1.5">
+                      Trans Semarang · tap to highlight
+                    </p>
+                    <ul className="space-y-1">
+                      {corridors.map((c) => {
+                        const name = c.name.split(" · ")[1];
+                        const active = highlightCorridor === c.id;
+                        return (
+                          <li key={c.id}>
+                            <button
+                              onClick={() => {
+                                play("click");
+                                setHighlightCorridor(active ? null : c.id);
+                              }}
+                              data-testid={`legend-corridor-${c.id}`}
+                              className={`w-full flex items-center gap-2 rounded-md px-1.5 py-1 text-left transition-colors ${
+                                active ? "bg-[#F2ECE0]" : "hover:bg-[#F2ECE0]/60"
+                              } ${highlightCorridor && !active ? "opacity-40" : ""}`}
+                            >
+                              <span className="h-2.5 w-5 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
+                              <span className="text-[10px] leading-tight text-[#2C1810]">
+                                <b className="font-mono">K{c.id}</b> {name}
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
               </div>
 
               {selectedSite && overlay && (
@@ -404,6 +479,7 @@ export const HeroMap = ({ selectedId, onSelect, onOpenFullDetail }) => {
                     }}
                   />
                 ))}
+                {showAll && <AllCorridorsLayer highlightId={highlightCorridor} />}
                 <BrtMapOverlay site={selectedSite} />
               </MapContainer>
             </div>

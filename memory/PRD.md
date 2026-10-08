@@ -47,6 +47,7 @@ Interactive academic competition website by Class X-8 SMA N 5 Semarang on ancien
 ## Update (Jun 2026) — BRT Route Drawn on Leaflet Map
 - `components/BrtMapOverlay.jsx`: when a site is selected on the map, draws corridor polylines (corridor colours), stop circles with tooltips, Board/Transfer/Alight labelled markers, dashed walking legs, user "You are here" dot; auto fitBounds. Without a user origin it draws the corridor nearest the site + nearest stop.
 - `HeroMap.jsx`: selection (`selectedId`, lifted to App as `mapSiteId`) is now separate from the drawer; legend card over the map (corridor chips, "Route from me", Details, Clear). Drawer has "Show BRT route on the map"; SiteDetailModal has "Show this route on the map" (closes modal → scrolls to map → draws route).
+- "Show all BRT corridors" toggle (top-right of map): `AllCorridorsLayer` draws all 8 corridors + stops with tooltips; desktop legend list / mobile chip row, tap a corridor to highlight (others dim).
 
 ## Prioritized Backlog
 - P1: Replace placeholder site photos (4 angles/site) with real field documentation from user → edit `photos` in sitesData.js
