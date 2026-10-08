@@ -37,6 +37,13 @@ Interactive academic competition website by Class X-8 SMA N 5 Semarang on ancien
 - Backend `POST /api/chat/stream` (SSE) → `emergentintegrations` LlmChat, model **anthropic/claude-sonnet-5-5**, `EMERGENT_LLM_KEY` in backend/.env. Stateless: frontend sends `history` + `context` (site data built from sitesData.js) each turn; no DB persistence (user choice).
 - Frontend: `hooks/useHeritageChat.js` (streaming fetch, in-memory history, `buildSiteContext`/`buildAllSitesContext`), `components/ChatPanel.jsx` (shared UI, react-markdown), `AiChatWidget.jsx` (floating global guide, bottom-right), `SiteAiBox.jsx` ("Ask AI about this site" inside SiteDetailModal).
 
+## Update (Jun 2026) — Location-aware BRT Route Planner
+- `data/brtData.js`: Trans Semarang 8 corridors with ordered stops (APPROXIMATE coords, editable), fare/transfer/hours info. `lib/brtRouting.js`: haversine, nearest stop, `planRoute` (direct or 1 transfer within 300 m), Google Maps transit deep link.
+- `context/LocationContext.jsx`: browser geolocation (idle/locating/granted/denied/unsupported) + manual "Start from…" BRT stop fallback; shared by planner and AI.
+- `components/BrtRoutePlanner.jsx` replaces static BRT box in modal: Use my location → distance to site + step-by-step plan (walk → corridor → transfer → walk); manual stop picker; "Live transit directions in Google Maps" (origin = user/stop). Static site.brt shown until an origin exists.
+- Heritage Guide AI receives VISITOR LOCATION context (distances + computed plans) → answers "how do I get there from here". "Share location" button in chat header.
+- Limitation: Trans Semarang has no public real-time API; live arrivals delegated to Google Maps.
+
 ## Prioritized Backlog
 - P1: Replace placeholder site photos (4 angles/site) with real field documentation from user → edit `photos` in sitesData.js
 - P1: Replace placeholder community phone numbers & confirm caretaker names → `community` in sitesData.js

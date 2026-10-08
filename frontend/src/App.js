@@ -9,12 +9,14 @@ import { TeamSection } from "@/components/TeamSection";
 import { Footer } from "@/components/Footer";
 import { BackgroundMusic } from "@/components/BackgroundMusic";
 import { AiChatWidget } from "@/components/AiChatWidget";
+import { LocationProvider } from "@/context/LocationContext";
 
 function App() {
   const [focusSiteId, setFocusSiteId] = useState(null);
 
   return (
     <SfxProvider>
+      <LocationProvider>
       <BackgroundMusic />
       <div id="top" className="App min-h-screen bg-[#F9F5EC] text-[#2C1810] font-sans overflow-x-hidden">
         <Navigation />
@@ -29,6 +31,7 @@ function App() {
         <Footer />
         <AiChatWidget />
       </div>
+      </LocationProvider>
     </SfxProvider>
   );
 }

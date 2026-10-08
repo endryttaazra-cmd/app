@@ -1,7 +1,27 @@
 import { useCallback, useRef, useState } from "react";
 import { sites } from "@/data/sitesData";
+import { useLocation } from "@/context/LocationContext";
+import { planRoute, describePlan, distanceM, fmtDist, nearestStop } from "@/lib/brtRouting";
 
 const API = process.env.REACT_APP_BACKEND_URL;
+
+const buildLocationContext = (loc, site) => {
+  if (!loc?.origin) {
+    return "\n\nVISITOR LOCATION: not shared. If asked for directions from 'here', invite the visitor to press 'Use my location' or pick a starting BRT stop in the route planner, or use the 'Share location' button in this chat.";
+  }
+  const { origin, originLabel, position } = loc;
+  const near = nearestStop(origin);
+  const lines = [
+    `\n\nVISITOR LOCATION: ${originLabel} (${origin.lat.toFixed(5)}, ${origin.lng.toFixed(5)})${position && !loc.startStop ? `, GPS accuracy ±${Math.round(position.accuracy)} m` : ""}.`,
+    `Nearest BRT stop to visitor: Halte ${near.stop.name} (${fmtDist(near.d)} away).`,
+  ];
+  const targets = site ? [site] : sites;
+  targets.forEach((s) => {
+    lines.push(`- ${s.name}: ${fmtDist(distanceM(origin, s.coordinates))} away. BRT plan: ${describePlan(planRoute(origin, s))}`);
+  });
+  lines.push("Use this to give step-by-step directions from the visitor's position. Fare IDR 3,500 (IDR 1,000 student); free transfer within 60 min; buses run ±05:30–17:45.");
+  return lines.join("\n");
+};
 
 export const buildSiteContext = (site) =>
   [
@@ -23,11 +43,12 @@ export const buildAllSitesContext = () => sites.map(buildSiteContext).join("\n\n
 
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
-export const useHeritageChat = (contextBuilder) => {
+export const useHeritageChat = (contextBuilder, site = null) => {
   const [messages, setMessages] = useState([]);
   const [streaming, setStreaming] = useState(false);
   const sessionId = useRef(newId());
   const abortRef = useRef(null);
+  const loc = useLocation();
 
   const send = useCallback(
     async (text) => {
@@ -52,7 +73,12 @@ export const useHeritageChat = (contextBuilder) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           signal: controller.signal,
-          body: JSON.stringify({ session_id: sessionId.current, message, history, context: contextBuilder() }),
+          body: JSON.stringify({
+            session_id: sessionId.current,
+            message,
+            history,
+            context: contextBuilder() + buildLocationContext(loc, site),
+          }),
         });
         if (!res.ok || !res.body) throw new Error(`Request failed (${res.status})`);
         const reader = res.body.getReader();
@@ -79,7 +105,7 @@ export const useHeritageChat = (contextBuilder) => {
         abortRef.current = null;
       }
     },
-    [messages, streaming, contextBuilder]
+    [messages, streaming, contextBuilder, loc, site]
   );
 
   const reset = useCallback(() => {

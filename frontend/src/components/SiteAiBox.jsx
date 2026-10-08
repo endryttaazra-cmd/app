@@ -5,7 +5,7 @@ import { ChatPanel } from "@/components/ChatPanel";
 
 export const SiteAiBox = ({ site }) => {
   const contextBuilder = useCallback(() => buildSiteContext(site), [site]);
-  const chat = useHeritageChat(contextBuilder);
+  const chat = useHeritageChat(contextBuilder, site);
   const short = site.name.split(" at ")[0];
 
   return (
@@ -22,7 +22,7 @@ export const SiteAiBox = ({ site }) => {
         chat={chat}
         suggestions={[
           `Summarize ${short} in 3 sentences`,
-          "Why is it considered an ODCB?",
+          "How do I get there from here by BRT?",
           "What did the interview reveal?",
           "How big is it compared to a person?",
         ]}

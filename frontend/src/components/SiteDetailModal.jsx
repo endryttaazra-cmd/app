@@ -20,6 +20,7 @@ import { buildGrabLink, buildGojekLink, buildGoogleMapsLink } from "@/data/sites
 import { useSfxContext } from "@/context/SfxContext";
 import { MeasurementTool } from "@/components/MeasurementTool";
 import { SiteAiBox } from "@/components/SiteAiBox";
+import { BrtRoutePlanner } from "@/components/BrtRoutePlanner";
 
 const Box = ({ title, icon: Icon, children, className = "", testId }) => (
   <div
@@ -273,19 +274,7 @@ export const SiteDetailModal = ({ site, onClose }) => {
                 </div>
 
                 <Box title="BRT Stop Route to Location" icon={Bus} testId="modal-brt-box">
-                  <ul className="space-y-2 text-sm text-[#3E322B]">
-                    {[
-                      ["Corridor", site.brt.corridor],
-                      ["Stop", site.brt.nearestStop],
-                      ["Distance", site.brt.walkDistance],
-                      ["Fare", site.brt.fare],
-                    ].map(([k, v]) => (
-                      <li key={k} className="flex gap-3 border-b border-dashed border-[#C5A059]/60 pb-1.5 last:border-0">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#8C6D1F] w-20 shrink-0 pt-0.5">{k}</span>
-                        <span className="font-medium">{v}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <BrtRoutePlanner site={site} />
                 </Box>
 
                 <SiteAiBox key={site.id} site={site} />
