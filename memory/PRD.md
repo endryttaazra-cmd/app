@@ -33,6 +33,10 @@ Interactive academic competition website by Class X-8 SMA N 5 Semarang on ancien
 - Map drawer "Full Site Details" now opens the modal directly
 - Placeholders still in use: photos (Unsplash/Pexels), community phone numbers (+62 812-0000-000X), estimated dimensions except Don Bosco yoni (78×85×130 cm measured)
 
+## Update (Jun 2026) — Claude AI Heritage Guide
+- Backend `POST /api/chat/stream` (SSE) → `emergentintegrations` LlmChat, model **anthropic/claude-sonnet-5-5**, `EMERGENT_LLM_KEY` in backend/.env. Stateless: frontend sends `history` + `context` (site data built from sitesData.js) each turn; no DB persistence (user choice).
+- Frontend: `hooks/useHeritageChat.js` (streaming fetch, in-memory history, `buildSiteContext`/`buildAllSitesContext`), `components/ChatPanel.jsx` (shared UI, react-markdown), `AiChatWidget.jsx` (floating global guide, bottom-right), `SiteAiBox.jsx` ("Ask AI about this site" inside SiteDetailModal).
+
 ## Prioritized Backlog
 - P1: Replace placeholder site photos (4 angles/site) with real field documentation from user → edit `photos` in sitesData.js
 - P1: Replace placeholder community phone numbers & confirm caretaker names → `community` in sitesData.js

@@ -1,8 +1,10 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi.responses import StreamingResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import json
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
@@ -41,6 +43,68 @@ class StatusCheckCreate(BaseModel):
 @api_router.get("/")
 async def root():
     return {"message": "Hello World"}
+
+
+# ---------- Claude Heritage Guide (streaming, stateless; history lives in browser) ----------
+class ChatTurn(BaseModel):
+    role: str
+    content: str
+
+
+class ChatRequest(BaseModel):
+    session_id: str
+    message: str
+    context: str = ""
+    history: List[ChatTurn] = []
+
+
+GUIDE_SYSTEM = """You are the Heritage Guide of "ODCB Explorers Semarang", an educational website by Class X-8 of SMA Negeri 5 Semarang about Suspected Cultural Heritage Objects (ODCB) in Semarang, Indonesia (8th–15th century CE: Mataram Kuno & Majapahit).
+Answer in clear, friendly English for an international audience (reply in Indonesian only if the visitor writes in Indonesian).
+Ground every answer in the SITE DATA below. If something is not in the data, say so honestly and offer general historical context clearly labelled as such.
+Keep answers concise (max ~180 words), use short paragraphs or bullet points, and mention concrete details (era, kingdom, material, dimensions, BRT corridor) when relevant.
+
+SITE DATA:
+{context}"""
+
+
+def _transcript(history: List[ChatTurn], message: str) -> str:
+    if not history:
+        return message
+    lines = [f"{'Visitor' if t.role == 'user' else 'Guide'}: {t.content}" for t in history[-12:]]
+    return "Conversation so far:\n" + "\n".join(lines) + f"\n\nVisitor's new message: {message}"
+
+
+@api_router.post("/chat/stream")
+async def chat_stream(req: ChatRequest):
+    from emergentintegrations.llm.chat import LlmChat, UserMessage, TextDelta, StreamDone
+
+    api_key = os.environ.get("EMERGENT_LLM_KEY")
+    if not api_key:
+        raise HTTPException(status_code=500, detail="EMERGENT_LLM_KEY is not configured")
+
+    chat = LlmChat(
+        api_key=api_key,
+        session_id=req.session_id,
+        system_message=GUIDE_SYSTEM.format(context=req.context or "(no site data provided)"),
+    ).with_model("anthropic", "claude-sonnet-5-5")
+
+    async def gen():
+        try:
+            async for ev in chat.stream_message(UserMessage(text=_transcript(req.history, req.message))):
+                if isinstance(ev, TextDelta):
+                    yield f"data: {json.dumps({'delta': ev.content})}\n\n"
+                elif isinstance(ev, StreamDone):
+                    break
+        except Exception as e:
+            logger.exception("chat stream failed")
+            yield f"data: {json.dumps({'error': str(e)})}\n\n"
+        yield "data: [DONE]\n\n"
+
+    return StreamingResponse(
+        gen(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):

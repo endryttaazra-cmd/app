@@ -8,6 +8,7 @@ import { SitesGrid } from "@/components/SitesGrid";
 import { TeamSection } from "@/components/TeamSection";
 import { Footer } from "@/components/Footer";
 import { BackgroundMusic } from "@/components/BackgroundMusic";
+import { AiChatWidget } from "@/components/AiChatWidget";
 
 function App() {
   const [focusSiteId, setFocusSiteId] = useState(null);
@@ -26,6 +27,7 @@ function App() {
           <TeamSection />
         </main>
         <Footer />
+        <AiChatWidget />
       </div>
     </SfxProvider>
   );

@@ -19,6 +19,7 @@ import {
 import { buildGrabLink, buildGojekLink, buildGoogleMapsLink } from "@/data/sitesData";
 import { useSfxContext } from "@/context/SfxContext";
 import { MeasurementTool } from "@/components/MeasurementTool";
+import { SiteAiBox } from "@/components/SiteAiBox";
 
 const Box = ({ title, icon: Icon, children, className = "", testId }) => (
   <div
@@ -286,6 +287,8 @@ export const SiteDetailModal = ({ site, onClose }) => {
                     ))}
                   </ul>
                 </Box>
+
+                <SiteAiBox key={site.id} site={site} />
               </div>
             </div>
 
