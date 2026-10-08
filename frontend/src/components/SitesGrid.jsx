@@ -63,7 +63,7 @@ const SiteFrame = ({ site, onOpen, index }) => {
   );
 };
 
-export const SitesGrid = ({ focusId, onFocusHandled }) => {
+export const SitesGrid = ({ focusId, onFocusHandled, onShowOnMap }) => {
   const { play } = useSfxContext();
   const [category, setCategory] = useState("all");
   const [century, setCentury] = useState("all");
@@ -163,7 +163,7 @@ export const SitesGrid = ({ focusId, onFocusHandled }) => {
         )}
       </div>
 
-      <SiteDetailModal site={openSite} onClose={() => setOpenSite(null)} />
+      <SiteDetailModal site={openSite} onClose={() => setOpenSite(null)} onShowOnMap={onShowOnMap} />
     </section>
   );
 };

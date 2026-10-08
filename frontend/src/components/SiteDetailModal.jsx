@@ -15,6 +15,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
+  Route,
 } from "lucide-react";
 import { buildGrabLink, buildGojekLink, buildGoogleMapsLink } from "@/data/sitesData";
 import { useSfxContext } from "@/context/SfxContext";
@@ -85,7 +86,7 @@ const RESEARCH_BLOCKS = [
   { key: "analysis", label: "Professional Data Analysis", Icon: FlaskConical },
 ];
 
-export const SiteDetailModal = ({ site, onClose }) => {
+export const SiteDetailModal = ({ site, onClose, onShowOnMap }) => {
   const { play } = useSfxContext();
   const [lightbox, setLightbox] = useState(null);
 
@@ -275,6 +276,17 @@ export const SiteDetailModal = ({ site, onClose }) => {
 
                 <Box title="BRT Stop Route to Location" icon={Bus} testId="modal-brt-box">
                   <BrtRoutePlanner site={site} />
+                  <button
+                    onClick={() => {
+                      play("click");
+                      onClose();
+                      onShowOnMap(site.id);
+                    }}
+                    data-testid="modal-show-on-map"
+                    className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#2C1810] bg-[#C5A059] text-[#2C1810] font-bold text-xs py-2.5 shadow-[3px_3px_0_#2C1810] hover:translate-y-0.5 hover:shadow-[1px_1px_0_#2C1810] transition-all"
+                  >
+                    <Route size={14} /> Show this route on the map
+                  </button>
                 </Box>
 
                 <SiteAiBox key={site.id} site={site} />

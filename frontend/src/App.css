@@ -17,6 +17,43 @@
     animation: slide-in-right 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ---------- BRT map overlay ---------- */
+.user-dot {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.user-dot::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1565C0;
+    border: 2px solid #FFFDF9;
+    box-shadow: 0 0 0 2px #1565C0;
+}
+.user-dot-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(21, 101, 192, 0.35);
+    animation: pin-ping 1.8s ease-out infinite;
+}
+.brt-label {
+    background: #2C1810 !important;
+    color: #F4D57A !important;
+    border: 1px solid #C5A059 !important;
+    border-radius: 999px !important;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    padding: 2px 8px !important;
+    box-shadow: none !important;
+}
+.brt-label::before { display: none; }
+
 /* ---------- Gallery Wall & Photo Frames ---------- */
 .gallery-wall {
     background-image:

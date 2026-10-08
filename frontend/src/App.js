@@ -13,6 +13,7 @@ import { LocationProvider } from "@/context/LocationContext";
 
 function App() {
   const [focusSiteId, setFocusSiteId] = useState(null);
+  const [mapSiteId, setMapSiteId] = useState(null);
 
   return (
     <SfxProvider>
@@ -21,10 +22,18 @@ function App() {
       <div id="top" className="App min-h-screen bg-[#F9F5EC] text-[#2C1810] font-sans overflow-x-hidden">
         <Navigation />
         <main>
-          <HeroMap onOpenFullDetail={(id) => setFocusSiteId(id)} />
+          <HeroMap
+            selectedId={mapSiteId}
+            onSelect={setMapSiteId}
+            onOpenFullDetail={(id) => setFocusSiteId(id)}
+          />
           <SitesGrid
             focusId={focusSiteId}
             onFocusHandled={() => setFocusSiteId(null)}
+            onShowOnMap={(id) => {
+              setMapSiteId(id);
+              document.querySelector("#peta")?.scrollIntoView({ behavior: "smooth" });
+            }}
           />
           <TeamSection />
         </main>

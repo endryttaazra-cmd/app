@@ -10,6 +10,8 @@ import {
   ArrowRight,
   X,
   Compass,
+  Route,
+  LocateFixed,
 } from "lucide-react";
 import {
   sites,
@@ -18,6 +20,8 @@ import {
   buildGoogleMapsLink,
 } from "@/data/sitesData";
 import { useSfxContext } from "@/context/SfxContext";
+import { useLocation } from "@/context/LocationContext";
+import { BrtMapOverlay, buildOverlay } from "@/components/BrtMapOverlay";
 
 // ---------- Custom Divicon Pin ----------
 const createPinIcon = (active = false) =>
@@ -49,7 +53,7 @@ const IntroZoom = () => {
 };
 
 // ---------- Drawer ----------
-const SiteDrawer = ({ site, onClose, onFullDetail }) => {
+const SiteDrawer = ({ site, onClose, onFullDetail, onShowRoute }) => {
   const { play } = useSfxContext();
   if (!site) return null;
 
@@ -146,6 +150,16 @@ const SiteDrawer = ({ site, onClose, onFullDetail }) => {
                 — {site.brt.fare}
               </li>
             </ul>
+            <button
+              onClick={() => {
+                play("click");
+                onShowRoute();
+              }}
+              data-testid={`btn-show-route-${site.id}`}
+              className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#7A1C1C]/40 text-[#7A1C1C] font-semibold text-sm py-2 hover:bg-[#7A1C1C] hover:text-[#F4D57A] transition-colors"
+            >
+              <Route size={14} /> Show BRT route on the map
+            </button>
           </div>
 
           <div>
@@ -205,15 +219,17 @@ const SiteDrawer = ({ site, onClose, onFullDetail }) => {
 };
 
 // ---------- Main HeroMap ----------
-export const HeroMap = ({ onOpenFullDetail }) => {
+export const HeroMap = ({ selectedId, onSelect, onOpenFullDetail }) => {
   const { play } = useSfxContext();
-  const [activeId, setActiveId] = useState(null);
+  const { origin, originLabel, status, request } = useLocation();
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const mapRef = useRef(null);
 
-  const activeSite = useMemo(
-    () => sites.find((s) => s.id === activeId) || null,
-    [activeId]
+  const selectedSite = useMemo(
+    () => sites.find((s) => s.id === selectedId) || null,
+    [selectedId]
   );
+  const overlay = useMemo(() => buildOverlay(selectedSite, origin), [selectedSite, origin]);
 
   return (
     <section id="peta" className="relative pt-24 sm:pt-28 pb-14 overflow-hidden" data-testid="hero-section">
@@ -299,6 +315,68 @@ export const HeroMap = ({ onOpenFullDetail }) => {
                 Click pin for details
               </div>
 
+              {selectedSite && overlay && (
+                <div
+                  className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-[360px] z-[500] rounded-xl border-2 border-[#2C1810] bg-[#FFFDF9]/95 backdrop-blur shadow-[4px_4px_0_#2C1810] p-3 text-[#2C1810]"
+                  data-testid="map-route-legend"
+                >
+                  <div className="flex items-start gap-2">
+                    <Bus size={15} className="text-[#7A1C1C] mt-0.5 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-serif font-bold text-sm leading-tight truncate">{selectedSite.name}</p>
+                      <p className="font-mono text-[10px] text-[#8C6D1F] mt-0.5" data-testid="map-route-summary">
+                        {overlay.personalised ? `Route from ${originLabel}: ` : "Nearest corridor: "}
+                        {overlay.summary}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => {
+                        play("close");
+                        onSelect(null);
+                      }}
+                      aria-label="Clear route"
+                      data-testid="map-route-clear"
+                      className="h-7 w-7 shrink-0 rounded-full bg-[#F2ECE0] hover:bg-[#7A1C1C] hover:text-[#F4D57A] flex items-center justify-center transition-colors"
+                    >
+                      <X size={13} />
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
+                    {overlay.legs.map((l) => (
+                      <span key={l.corridor.id} className="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold text-white" style={{ backgroundColor: l.corridor.color }}>
+                        K{l.corridor.id}
+                      </span>
+                    ))}
+                    <span className="inline-flex items-center gap-1 font-mono text-[9px] text-[#5A4A42]">
+                      <span className="inline-block w-5 border-t-2 border-dashed border-[#7A1C1C]" /> walk
+                    </span>
+                    {!overlay.personalised && (
+                      <button
+                        onClick={() => {
+                          play("click");
+                          request();
+                        }}
+                        disabled={status === "locating"}
+                        data-testid="map-locate-btn"
+                        className="ml-auto inline-flex items-center gap-1 rounded-full bg-[#7A1C1C] text-[#F4D57A] px-2.5 py-1 text-[10px] font-bold hover:bg-[#5C1313] disabled:opacity-60"
+                      >
+                        <LocateFixed size={11} /> {status === "locating" ? "Locating…" : "Route from me"}
+                      </button>
+                    )}
+                    <button
+                      onClick={() => {
+                        play("open");
+                        setDrawerOpen(true);
+                      }}
+                      data-testid="map-open-drawer"
+                      className="ml-auto inline-flex items-center gap-1 rounded-full border border-[#7A1C1C]/40 text-[#7A1C1C] px-2.5 py-1 text-[10px] font-bold hover:bg-[#7A1C1C]/10"
+                    >
+                      Details <ArrowRight size={11} />
+                    </button>
+                  </div>
+                </div>
+              )}
+
               <MapContainer
                 center={[-7.05, 110.42]}
                 zoom={11}
@@ -315,28 +393,34 @@ export const HeroMap = ({ onOpenFullDetail }) => {
                   <Marker
                     key={s.id}
                     position={[s.coordinates.lat, s.coordinates.lng]}
-                    icon={createPinIcon(activeId === s.id)}
+                    icon={createPinIcon(selectedId === s.id)}
                     eventHandlers={{
                       click: () => {
                         play("pin");
-                        setActiveId(s.id);
+                        onSelect(s.id);
+                        setDrawerOpen(true);
                       },
                       mouseover: () => play("hover"),
                     }}
                   />
                 ))}
+                <BrtMapOverlay site={selectedSite} />
               </MapContainer>
             </div>
             <p className="mt-3 text-center font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">
-              Interactive Map
+              Interactive Map · BRT corridors drawn when a site is selected
             </p>
           </div>
         </div>
       </div>
 
       <SiteDrawer
-        site={activeSite}
-        onClose={() => setActiveId(null)}
+        site={drawerOpen ? selectedSite : null}
+        onClose={() => setDrawerOpen(false)}
+        onShowRoute={() => {
+          setDrawerOpen(false);
+          document.querySelector("#peta")?.scrollIntoView({ behavior: "smooth" });
+        }}
         onFullDetail={onOpenFullDetail}
       />
     </section>
