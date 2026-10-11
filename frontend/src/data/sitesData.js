@@ -99,7 +99,12 @@ export const sites = [
       "This moderate-sized andesite lingga (~35–50 cm visible above ground) is planted vertically into cemetery soil as a maesan (grave marker). The massive volcanic andesite shows significant natural corrosion from centuries of outdoor exposure, yet its sacred vertical form remains intact.",
     significance:
       "Historically a Hindu-Siva ritual symbol representing the deity and fertility (phallus). Within Mijen's rich archaeological cluster, it likely marked a sacred boundary of blessed agricultural land or belonged to a small local temple that collapsed with the kingdom's fall.",
-    photos: photos("c", "d", "a", "e"),
+    photos: [
+      { src: "/images/sites/lingga-kedungpane-mijen/1.webp", angle: "Front view — paired lingga headstones flanking a grave" },
+      { src: "/images/sites/lingga-kedungpane-mijen/2.webp", angle: "Side view — carved lingga beneath the shade tree" },
+      { src: "/images/sites/lingga-kedungpane-mijen/3.webp", angle: "Top-down detail — carving & moss-covered stones" },
+      { src: "/images/sites/lingga-kedungpane-mijen/4.webp", angle: "Wide view — cemetery cluster with candi-stone grave" },
+    ],
     dimensions: { height: 42, width: 20, length: 20, estimated: true, note: "35–50 cm visible above ground." },
     research: {
       excavation:
@@ -112,7 +117,7 @@ export const sites = [
         "The site fits the Mijen archaeological cluster pattern — likely a boundary marker of sacred agricultural land or a remnant of a collapsed minor shrine.",
     },
     community: { name: "Kedungpane Cemetery Caretaker", role: "Local community hub", phone: "+62 812-0000-0002" },
-    credits: [TEAM_CREDIT, BPK_REF, "Interview: Kedungpane residents, Mijen (2026)"],
+    credits: ["Field photography: Class X-8 Research Team, SMA Negeri 5 Semarang (17 Jan 2026)", BPK_REF, "Interview: Kedungpane residents, Mijen (2026)"],
     brt: {
       corridor: "Corridor 4 (Cangkiran – Stasiun Tawang)",
       nearestStop: "Halte Mijen / RSUD KRMT Wongsonegoro",

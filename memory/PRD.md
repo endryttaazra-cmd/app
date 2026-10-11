@@ -35,6 +35,7 @@ Interactive academic competition website by Class X-8 SMA N 5 Semarang on ancien
 
 ## Update (Jun 2026) — Real field photos
 - Team: 4 real founders (Endrytta Azra G.F., Ratu Breanna A.A., Roroayu Amyra Jasmine, Starla Venuzuela Maharany) with photos in `/public/images/team/*.webp`, real emails & Instagram handles. Roles/portfolio text are agent-written placeholders — user may refine. LinkedIn/age fields optional (hidden when absent).
+- Lingga Kedungpane: 4 user photos at `/public/images/sites/lingga-kedungpane-mijen/{1-4}.webp` (same rotation/resize). Remaining placeholder sites: 7.
 - Lingga Sentono: 4 user photos saved to `/frontend/public/images/sites/lingga-makam-sentono/{1-4}.webp` (rotated 90° CW to portrait, resized to 1400px). Referenced in `sitesData.js` `photos`. Other 8 sites still use placeholder photos.
 - Convention for new site photos: `/public/images/sites/<site-id>/N.webp`, then edit `photos` array (src + angle label).
 - Backend `POST /api/chat/stream` (SSE) → `emergentintegrations` LlmChat, model **anthropic/claude-sonnet-5-5**, `EMERGENT_LLM_KEY` in backend/.env. Stateless: frontend sends `history` + `context` (site data built from sitesData.js) each turn; no DB persistence (user choice).
