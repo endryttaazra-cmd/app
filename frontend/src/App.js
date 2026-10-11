@@ -7,6 +7,7 @@ import { HeroMap } from "@/components/HeroMap";
 import { SitesGrid } from "@/components/SitesGrid";
 import { TeamSection } from "@/components/TeamSection";
 import { Footer } from "@/components/Footer";
+import { ReportSection } from "@/components/ReportSection";
 import { BackgroundMusic } from "@/components/BackgroundMusic";
 import { AiChatWidget } from "@/components/AiChatWidget";
 import { LocationProvider } from "@/context/LocationContext";
@@ -36,6 +37,7 @@ function App() {
             }}
           />
           <TeamSection />
+          <ReportSection />
         </main>
         <Footer />
         <AiChatWidget />

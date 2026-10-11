@@ -23,7 +23,7 @@ const IMG = {
 const ANGLES = ["Front view", "Side view (left)", "Rear view", "Top-down detail"];
 const photos = (...keys) => keys.map((k, i) => ({ src: IMG[k], angle: ANGLES[i] }));
 
-const TEAM_CREDIT = "Field photography: Class X-8 Research Team, SMA Negeri 5 Semarang (2026)";
+const TEAM_CREDIT = "Field photography: SMAN 5 Semarang Research Team (2026)";
 const BPK_REF = "Reference: BPK Wilayah X Jawa Tengah — ODCB inventory & field survey notes";
 
 export const siteCategories = [
@@ -74,8 +74,8 @@ export const sites = [
       analysis:
         "Material and form are consistent with Classical Mataram lingga fragments. Adaptive reuse as a maesan (headstone) places it within the well-documented Hindu-to-Islamic transition pattern of rural Central Java.",
     },
-    community: { name: "Sentono Cemetery Caretaker (Juru Kunci)", role: "Local community hub", phone: "+62 812-0000-0001" },
-    credits: ["Field photography: Class X-8 Research Team, SMA Negeri 5 Semarang (17 Jan 2026)", BPK_REF, "Interview: Sentono cemetery caretaker, Ngijo (2026)"],
+    community: { name: "Sentono Cemetery Caretaker (Juru Kunci)", role: "Local community hub", phone: "0851 7329 6133" },
+    credits: ["Field photography: SMAN 5 Semarang Research Team (17 Jan 2026)", BPK_REF, "Interview: Sentono cemetery caretaker, Ngijo (2026)"],
     brt: {
       corridor: "Trans Semarang Corridor 7 (Gunungpati)",
       nearestStop: "Halte UNNES Sekaran (nearest BRT access)",
@@ -116,8 +116,8 @@ export const sites = [
       analysis:
         "The site fits the Mijen archaeological cluster pattern — likely a boundary marker of sacred agricultural land or a remnant of a collapsed minor shrine.",
     },
-    community: { name: "Kedungpane Cemetery Caretaker", role: "Local community hub", phone: "+62 812-0000-0002" },
-    credits: ["Field photography: Class X-8 Research Team, SMA Negeri 5 Semarang (17 Jan 2026)", BPK_REF, "Interview: Kedungpane residents, Mijen (2026)"],
+    community: { name: "Kedungpane Cemetery Caretaker", role: "Local community hub", phone: "0851 7329 6133" },
+    credits: ["Field photography: SMAN 5 Semarang Research Team (17 Jan 2026)", BPK_REF, "Interview: Kedungpane residents, Mijen (2026)"],
     brt: {
       corridor: "Corridor 4 (Cangkiran – Stasiun Tawang)",
       nearestStop: "Halte Mijen / RSUD KRMT Wongsonegoro",
@@ -158,8 +158,8 @@ export const sites = [
       analysis:
         "Form and cavity are typical of Classical-era watu lumpang used for grain processing and Dewi Sri veneration, later reinterpreted within Javanese-Islamic ritual practice.",
     },
-    community: { name: "Punden Sendangguwo Caretaker", role: "Local community hub", phone: "+62 812-0000-0003" },
-    credits: ["Field photography & measurements: Class X-8 Research Team, SMA Negeri 5 Semarang (2026)", BPK_REF, "Interview: Sendangguwo village elders (2026)"],
+    community: { name: "Punden Sendangguwo Caretaker", role: "Local community hub", phone: "0851 7329 6133" },
+    credits: ["Field photography & measurements: SMAN 5 Semarang Research Team (2026)", BPK_REF, "Interview: Sendangguwo village elders (2026)"],
     brt: {
       corridor: "Corridor 2 (Terboyo – Sisemut)",
       nearestStop: "Halte Tembalang / Undip",
@@ -195,7 +195,7 @@ export const sites = [
       analysis:
         "Spatial proximity to the Watu Lumpang supports interpretation of Sendangguwo as a single layered sacred landscape spanning Hindu-Siva and Javanese-Islamic periods.",
     },
-    community: { name: "Makam Dukuh Caretaker", role: "Local community hub", phone: "+62 812-0000-0004" },
+    community: { name: "Makam Dukuh Caretaker", role: "Local community hub", phone: "0851 7329 6133" },
     credits: [TEAM_CREDIT, BPK_REF, "Interview: Dukuh cemetery caretakers (2026)"],
     brt: {
       corridor: "Corridor 2 (Terboyo – Sisemut)",
@@ -232,7 +232,7 @@ export const sites = [
       analysis:
         "Highland placement in West Semarang suggests a sacred agricultural boundary or remnant of a collapsed minor shrine later absorbed into a communal cemetery.",
     },
-    community: { name: "TPU Giriloyo Management", role: "Local community hub", phone: "+62 812-0000-0005" },
+    community: { name: "TPU Giriloyo Management", role: "Local community hub", phone: "0851 7329 6133" },
     credits: [TEAM_CREDIT, BPK_REF, "Interview: TPU Giriloyo staff, Ngaliyan (2026)"],
     brt: {
       corridor: "Corridor 1 (Mangkang – Penggaron)",
@@ -270,7 +270,7 @@ export const sites = [
       analysis:
         "The square yoni and lapik arca indicate a former Hindu-Buddhist shrine with a portable lingga and deity statue — a cosmic-union (lingga-yoni) site now preserved within an Islamic community space.",
     },
-    community: { name: "Takmir Masjid Al-Hudda / RW II Pedalangan", role: "Local community hub", phone: "+62 812-0000-0006" },
+    community: { name: "Takmir Masjid Al-Hudda / RW II Pedalangan", role: "Local community hub", phone: "0851 7329 6133" },
     credits: [TEAM_CREDIT, BPK_REF, "Plaque: Preservation of Candi Klentengsari Stones (30 Nov 2017)"],
     brt: {
       corridor: "Corridor 6 (Undip Tembalang – Unnes)",
@@ -307,7 +307,7 @@ export const sites = [
       analysis:
         "High density of linggas plus authentic candi masonry classifies Sukolilo as a converted Mataram-era temple complex — the strongest urban-scale adaptive-reuse evidence in central Semarang.",
     },
-    community: { name: "Juru Kunci Makam Kyai Sukolilo", role: "Local community hub", phone: "+62 812-0000-0007" },
+    community: { name: "Juru Kunci Makam Kyai Sukolilo", role: "Local community hub", phone: "0851 7329 6133" },
     credits: [TEAM_CREDIT, BPK_REF, "Interview: Caretaker of Kyai Sukolilo tomb, Pleburan (2026)"],
     brt: {
       corridor: "Corridor 2 (Terboyo – Sisemut)",
@@ -345,7 +345,7 @@ export const sites = [
       analysis:
         "Kala-makara carving style conclusively dates the yoni to the Majapahit era; its relocations mirror post-collapse practices of safeguarding sacred objects.",
     },
-    community: { name: "SMA Don Bosco Semarang (School Office)", role: "Site custodian", phone: "+62 24-0000-0008" },
+    community: { name: "SMA Don Bosco Semarang (School Office)", role: "Site custodian", phone: "0851 7329 6133" },
     credits: [TEAM_CREDIT, BPK_REF, "Interview: SMA Don Bosco staff, Gajah Mungkur (2026)"],
     brt: {
       corridor: "Corridor 3 (Pelabuhan Tanjung Emas – Elizabeth)",
@@ -383,7 +383,7 @@ export const sites = [
       analysis:
         "The sun motif (surya Majapahit) is a strong Majapahit indicator; the paired lingga confirms long-term stratification of belief from Hindu-Buddhist to Islamic eras.",
     },
-    community: { name: "Juru Kunci Makam Dowo, Sumurrejo", role: "Local community hub", phone: "+62 812-0000-0009" },
+    community: { name: "Juru Kunci Makam Dowo, Sumurrejo", role: "Local community hub", phone: "0851 7329 6133" },
     credits: [TEAM_CREDIT, BPK_REF, "Interview: Makam Dowo caretaker, Sumurrejo (2026)"],
     brt: {
       corridor: "Corridor 7 (Unnes – Balaikota)",
@@ -394,7 +394,7 @@ export const sites = [
   },
 ];
 
-// ==== TEAM PROFILE — Founders, SMA N 5 Semarang (Class X-8) ====
+// ==== TEAM PROFILE — Founders, SMAN 5 Semarang ====
 // Edit role / portfolio text freely. Add `linkedin: "handle"` or `age: 16` to show those fields.
 export const teamMembers = [
   {

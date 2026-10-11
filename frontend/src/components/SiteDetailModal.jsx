@@ -295,7 +295,7 @@ export const SiteDetailModal = ({ site, onClose, onShowOnMap }) => {
 
             {/* MEASUREMENT SIDEBAR */}
             <aside className="lg:col-span-3 xl:col-span-2 border-t-4 lg:border-t-0 lg:border-l-4 border-[#2C1810] bg-[#F2ECE0] rounded-b-xl lg:rounded-bl-none lg:rounded-r-xl">
-              <MeasurementTool dimensions={site.dimensions} siteName={site.name} />
+              <MeasurementTool dimensions={site.dimensions} siteName={site.name} siteId={site.id} />
             </aside>
           </div>
         </div>

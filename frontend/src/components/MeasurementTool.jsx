@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Ruler, User, DoorOpen, Bike, Armchair, Baby, Milk } from "lucide-react";
 import { useSfxContext } from "@/context/SfxContext";
+import { sites } from "@/data/sitesData";
 
 const REFERENCES = [
   { id: "adult", label: "Adult human", height: 170, Icon: User },
@@ -19,11 +20,10 @@ const UNITS = [
 
 const BAR_MAX = 190;
 
-export const MeasurementTool = ({ dimensions, siteName }) => {
+export const MeasurementTool = ({ dimensions, siteName, siteId }) => {
   const { play } = useSfxContext();
   const [unitId, setUnitId] = useState("cm");
   const [refId, setRefId] = useState("adult");
-  const [ruler, setRuler] = useState(dimensions.height);
 
   const unit = UNITS.find((u) => u.id === unitId);
   const ref = REFERENCES.find((r) => r.id === refId);
@@ -33,7 +33,8 @@ export const MeasurementTool = ({ dimensions, siteName }) => {
   const siteBar = (dimensions.height / maxH) * BAR_MAX;
   const refBar = (ref.height / maxH) * BAR_MAX;
   const ratio = dimensions.height / ref.height;
-  const rulerMax = Math.max(300, dimensions.length, dimensions.height);
+  const ranking = [...sites].sort((a, b) => b.dimensions.height - a.dimensions.height);
+  const maxSiteH = ranking[0].dimensions.height;
 
   return (
     <div className="p-5 space-y-5 text-[#2C1810]" data-testid="measurement-tool">
@@ -134,36 +135,29 @@ export const MeasurementTool = ({ dimensions, siteName }) => {
       </div>
 
       <div>
-        <label className="flex justify-between font-mono text-[10px] uppercase tracking-widest text-[#8C6D1F] mb-1.5">
-          <span>Virtual ruler</span>
-          <span className="text-[#7A1C1C] font-bold" data-testid="ruler-value">{fmt(ruler)}</span>
+        <label className="block font-mono text-[10px] uppercase tracking-widest text-[#8C6D1F] mb-1.5">
+          Height vs. other ODCB sites
         </label>
-        <input
-          type="range"
-          min={0}
-          max={rulerMax}
-          value={ruler}
-          onChange={(e) => setRuler(Number(e.target.value))}
-          data-testid="ruler-slider"
-          className="w-full accent-[#7A1C1C]"
-        />
-        <div className="relative h-7 mt-1 rounded border-2 border-[#2C1810] bg-[#FFFDF9] overflow-hidden">
-          <div className="absolute inset-y-0 left-0 bg-[#C5A059]/70 transition-all" style={{ width: `${(ruler / rulerMax) * 100}%` }} />
-          {[
-            ["H", dimensions.height],
-            ["W", dimensions.width],
-            ["L", dimensions.length],
-          ].map(([k, v]) => (
-            <span
-              key={k}
-              className="absolute top-0 bottom-0 border-l-2 border-[#7A1C1C] text-[8px] font-mono font-bold text-[#7A1C1C] pl-0.5"
-              style={{ left: `${(v / rulerMax) * 100}%` }}
-            >
-              {k}
-            </span>
-          ))}
-        </div>
-        <p className="text-[9px] text-[#5A4A42] mt-1">Drag to match the site's H / W / L marks.</p>
+        <ul className="space-y-1.5" data-testid="site-ranking">
+          {ranking.map((s) => {
+            const me = s.id === siteId;
+            return (
+              <li key={s.id} className={`text-[10px] ${me ? "text-[#7A1C1C] font-bold" : "text-[#5A4A42]"}`}>
+                <div className="flex justify-between gap-2">
+                  <span className="truncate">{me ? "▶ " : ""}{s.name.split(" at ")[0]}</span>
+                  <span className="font-mono shrink-0">{fmt(s.dimensions.height)}</span>
+                </div>
+                <div className="h-1.5 rounded-full bg-[#F2ECE0] border border-[#C5A059]/40 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-500 ${me ? "bg-[#7A1C1C]" : "bg-[#C5A059]"}`}
+                    style={{ width: `${(s.dimensions.height / maxSiteH) * 100}%` }}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="text-[9px] text-[#5A4A42] mt-1.5">Ranked tallest → shortest across all nine sites.</p>
       </div>
     </div>
   );

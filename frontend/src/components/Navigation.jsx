@@ -7,6 +7,7 @@ const links = [
   { href: "#situs", label: "ODCB Sites" },
   { href: "#transport", label: "BRT & Access" },
   { href: "#tim", label: "Our Team" },
+  { href: "#report", label: "Report a Find" },
 ];
 
 export const Navigation = () => {

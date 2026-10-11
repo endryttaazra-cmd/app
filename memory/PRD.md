@@ -33,6 +33,11 @@ Interactive academic competition website by Class X-8 SMA N 5 Semarang on ancien
 - Map drawer "Full Site Details" now opens the modal directly
 - Placeholders still in use: photos (Unsplash/Pexels), community phone numbers (+62 812-0000-000X), estimated dimensions except Don Bosco yoni (78×85×130 cm measured)
 
+## Update (Jun 2026) — Community Reporting & cleanup
+- `components/ReportSection.jsx` (#report, before Footer): hotline **0851 7329 6133** (tel: + WhatsApp deep link with prefilled report text, optional GPS attach via LocationContext), 4-step guidance, Law 11/2010 note. Nav link "Report a Find".
+- All site `community.phone` → 0851 7329 6133. All "Class X-8" wording → "SMAN 5 Semarang" (institution).
+- MeasurementTool: virtual ruler slider removed (user feedback) → replaced with "Height vs. other ODCB sites" ranking bars (current site highlighted).
+
 ## Update (Jun 2026) — Real field photos
 - Team: 4 real founders (Endrytta Azra G.F., Ratu Breanna A.A., Roroayu Amyra Jasmine, Starla Venuzuela Maharany) with photos in `/public/images/team/*.webp`, real emails & Instagram handles. Roles/portfolio text are agent-written placeholders — user may refine. LinkedIn/age fields optional (hidden when absent).
 - Watu Lumpang Sendangguwo: 4 user photos at `/public/images/sites/watu-lumpang-sendangguwo/{1-4}.webp`; real measurements applied (79 cm H, 1.26 m across, 47 cm top; companion carved stone 3.59 m × 29 cm) → `dimensions.estimated=false`. Remaining placeholder sites: 6.
