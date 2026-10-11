@@ -33,7 +33,10 @@ Interactive academic competition website by Class X-8 SMA N 5 Semarang on ancien
 - Map drawer "Full Site Details" now opens the modal directly
 - Placeholders still in use: photos (Unsplash/Pexels), community phone numbers (+62 812-0000-000X), estimated dimensions except Don Bosco yoni (78×85×130 cm measured)
 
-## Update (Jun 2026) — Claude AI Heritage Guide
+## Update (Jun 2026) — Real field photos
+- Team: 4 real founders (Endrytta Azra G.F., Ratu Breanna A.A., Roroayu Amyra Jasmine, Starla Venuzuela Maharany) with photos in `/public/images/team/*.webp`, real emails & Instagram handles. Roles/portfolio text are agent-written placeholders — user may refine. LinkedIn/age fields optional (hidden when absent).
+- Lingga Sentono: 4 user photos saved to `/frontend/public/images/sites/lingga-makam-sentono/{1-4}.webp` (rotated 90° CW to portrait, resized to 1400px). Referenced in `sitesData.js` `photos`. Other 8 sites still use placeholder photos.
+- Convention for new site photos: `/public/images/sites/<site-id>/N.webp`, then edit `photos` array (src + angle label).
 - Backend `POST /api/chat/stream` (SSE) → `emergentintegrations` LlmChat, model **anthropic/claude-sonnet-5-5**, `EMERGENT_LLM_KEY` in backend/.env. Stateless: frontend sends `history` + `context` (site data built from sitesData.js) each turn; no DB persistence (user choice).
 - Frontend: `hooks/useHeritageChat.js` (streaming fetch, in-memory history, `buildSiteContext`/`buildAllSitesContext`), `components/ChatPanel.jsx` (shared UI, react-markdown), `AiChatWidget.jsx` (floating global guide, bottom-right), `SiteAiBox.jsx` ("Ask AI about this site" inside SiteDetailModal).
 

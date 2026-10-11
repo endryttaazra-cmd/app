@@ -55,7 +55,7 @@ export const TeamSection = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2C1810]/85 via-[#2C1810]/20 to-transparent" />
                 <div className="absolute bottom-4 left-5 right-5">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-[#C5A059] mb-1">
-                    Age {m.age} · Class X-8
+                    {m.age ? `Age ${m.age} · ` : ""}Class X-8 · Founder
                   </p>
                   <h3 className="font-serif text-xl font-bold text-[#FDFBF7] leading-tight">
                     {m.name}
@@ -96,17 +96,19 @@ export const TeamSection = () => {
                   >
                     <Instagram size={14} />
                   </a>
-                  <a
-                    href={`https://linkedin.com/in/${m.contact.linkedin}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => play("click")}
-                    className="flex-1 h-9 rounded-lg bg-[#7A1C1C]/10 text-[#7A1C1C] hover:bg-[#7A1C1C] hover:text-[#F4D57A] flex items-center justify-center transition-colors"
-                    data-testid={`team-linkedin-${idx}`}
-                    title={m.contact.linkedin}
-                  >
-                    <Linkedin size={14} />
-                  </a>
+                  {m.contact.linkedin && (
+                    <a
+                      href={`https://linkedin.com/in/${m.contact.linkedin}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => play("click")}
+                      className="flex-1 h-9 rounded-lg bg-[#7A1C1C]/10 text-[#7A1C1C] hover:bg-[#7A1C1C] hover:text-[#F4D57A] flex items-center justify-center transition-colors"
+                      data-testid={`team-linkedin-${idx}`}
+                      title={m.contact.linkedin}
+                    >
+                      <Linkedin size={14} />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>

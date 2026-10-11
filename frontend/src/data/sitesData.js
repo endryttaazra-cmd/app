@@ -57,7 +57,12 @@ export const sites = [
       "The lingga stone at Makam Sentono is carved from solid grey andesite — the signature volcanic stone of Mataram-era temples — standing 30–50 cm tall, ideal for upright placement as a grave marker. Centuries of outdoor weathering have blurred its original anatomical divisions, and its base is now embedded in the soil to stand stable beneath a large shade tree inside the local cemetery.",
     significance:
       "Originally a sacred Hindu-Siva object symbolizing the deity and fertility, this lingga represents a classic case of adaptive reuse: as Islam spread, fallen temple fragments were repurposed by local communities as grave markers, honoring ancestors through surviving sacred stone.",
-    photos: photos("a", "b", "c", "d"),
+    photos: [
+      { src: "/images/sites/lingga-makam-sentono/1.webp", angle: "Front view — moss-covered lingga in situ" },
+      { src: "/images/sites/lingga-makam-sentono/2.webp", angle: "Close-up — weathered andesite & moss detail" },
+      { src: "/images/sites/lingga-makam-sentono/3.webp", angle: "Cluster view — paired lingga headstones" },
+      { src: "/images/sites/lingga-makam-sentono/4.webp", angle: "Wide view — scattered linggas across the cemetery" },
+    ],
     dimensions: { height: 40, width: 18, length: 18, estimated: true, note: "30–50 cm visible above ground; base buried." },
     research: {
       excavation:
@@ -70,7 +75,7 @@ export const sites = [
         "Material and form are consistent with Classical Mataram lingga fragments. Adaptive reuse as a maesan (headstone) places it within the well-documented Hindu-to-Islamic transition pattern of rural Central Java.",
     },
     community: { name: "Sentono Cemetery Caretaker (Juru Kunci)", role: "Local community hub", phone: "+62 812-0000-0001" },
-    credits: [TEAM_CREDIT, BPK_REF, "Interview: Sentono cemetery caretaker, Ngijo (2026)"],
+    credits: ["Field photography: Class X-8 Research Team, SMA Negeri 5 Semarang (17 Jan 2026)", BPK_REF, "Interview: Sentono cemetery caretaker, Ngijo (2026)"],
     brt: {
       corridor: "Trans Semarang Corridor 7 (Gunungpati)",
       nearestStop: "Halte UNNES Sekaran (nearest BRT access)",
@@ -379,71 +384,48 @@ export const sites = [
   },
 ];
 
-// ==== TEAM PROFILE — SMA N 5 Semarang Research Team ====
+// ==== TEAM PROFILE — Founders, SMA N 5 Semarang (Class X-8) ====
+// Edit role / portfolio text freely. Add `linkedin: "handle"` or `age: 16` to show those fields.
 export const teamMembers = [
   {
     id: 1,
-    name: "Bimantara Arya K.",
-    role: "Team Leader & Archaeological Field Researcher",
-    age: 16,
+    name: "Endrytta Azra Ghaisani Firzanah",
+    role: "Co-Founder · Field Researcher & Historical Content",
     school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Lead historical content curator, Mataram-era narrative author for the Sentono, Kedungpane, and Giriloyo lingga sites.",
-    photo:
-      "https://images.unsplash.com/photo-1624731557197-9c76e46ef18b?crop=entropy&cs=srgb&fm=jpg&q=85",
-    contact: {
-      email: "bimantara.arya@sman5-smg.sch.id",
-      instagram: "@bima.heritage",
-      linkedin: "bimantara-arya",
-    },
+      "On-site documentation of Semarang's ODCB sites and author of the historical narratives presented on this portal.",
+    photo: "/images/team/endrytta.webp",
+    contact: { email: "endryttaazra@gmail.com", instagram: "@ndrytta" },
   },
   {
     id: 2,
-    name: "Anindya Putri Maharani",
-    role: "Historical Content Specialist & GIS Mapper",
-    age: 16,
+    name: "Ratu Breanna Andranetta Angel",
+    role: "Co-Founder · Research & Interview Lead",
     school: "SMA Negeri 5 Semarang",
     portfolio:
-      "GIS coordinate verification for all nine ODCB sites; content contributor on Mataram & Majapahit chronology.",
-    photo:
-      "https://images.unsplash.com/photo-1618371947323-9f885ca22e81?crop=entropy&cs=srgb&fm=jpg&q=85",
-    contact: {
-      email: "anindya.putri@sman5-smg.sch.id",
-      instagram: "@nindy.gisscape",
-      linkedin: "anindya-putri-maharani",
-    },
+      "Led interviews with site caretakers and local communities, turning oral history into verified site records.",
+    photo: "/images/team/ratu.webp",
+    contact: { email: "andranetta0407@gmail.com", instagram: "@andranettaangel" },
   },
   {
     id: 3,
-    name: "Raditya Faiz Nugroho",
-    role: "Full-Stack Developer & Transport Route Integrator",
-    age: 15,
+    name: "Roroayu Amyra Jasmine",
+    role: "Co-Founder · Mapping & Data Analysis",
     school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Built the interactive Leaflet map, Grab/Gojek deep-link integration, and modular JSON data pipeline.",
-    photo:
-      "https://images.unsplash.com/photo-1594923544727-8794d5914331?crop=entropy&cs=srgb&fm=jpg&q=85",
-    contact: {
-      email: "raditya.faiz@sman5-smg.sch.id",
-      instagram: "@radit.devs",
-      linkedin: "raditya-faiz-nugroho",
-    },
+      "Coordinate verification, site measurements, and data analysis behind the interactive map and measurement tools.",
+    photo: "/images/team/roroayu.webp",
+    contact: { email: "amyrajsmn@gmail.com", instagram: "@amyrajsmn_" },
   },
   {
     id: 4,
-    name: "Nabila Sekar Kirana",
-    role: "UI/UX Designer & Media Curator",
-    age: 16,
+    name: "Starla Venuzuela Maharany",
+    role: "Co-Founder · Design & Media Curation",
     school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Visual designer of the parchment-royal theme (maroon & antique gold), photo curator & layout lead for ODCB profiles.",
-    photo:
-      "https://images.unsplash.com/photo-1618371947078-e6a83940f8cd?crop=entropy&cs=srgb&fm=jpg&q=85",
-    contact: {
-      email: "nabila.sekar@sman5-smg.sch.id",
-      instagram: "@sekar.designs",
-      linkedin: "nabila-sekar-kirana",
-    },
+      "Visual direction of the portal, photo curation across multiple angles, and public-awareness storytelling.",
+    photo: "/images/team/starla.webp",
+    contact: { email: "sherryn.berlin@gmail.com", instagram: "@blairwaldorf.star" },
   },
 ];
 
