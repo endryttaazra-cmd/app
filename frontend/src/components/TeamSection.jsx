@@ -55,7 +55,7 @@ export const TeamSection = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2C1810]/85 via-[#2C1810]/20 to-transparent" />
                 <div className="absolute bottom-4 left-5 right-5">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-[#C5A059] mb-1">
-                    {m.age ? `Age ${m.age} · ` : ""}Class X-8 · Founder
+                    Student of SMAN 5 Semarang
                   </p>
                   <h3 className="font-serif text-xl font-bold text-[#FDFBF7] leading-tight">
                     {m.name}

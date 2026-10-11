@@ -141,20 +141,25 @@ export const sites = [
       "A large monolithic natural andesite stone with a deep central cavity resembling a traditional mortar. It stands exposed atop a small punden (sacred mound), flanked by the dense roots of an old bolu tree. Natural weathering is visible, yet authenticity is preserved through regular communal cleaning by local residents.",
     significance:
       "Archaeologically a Classical-era tool for pounding grain and a medium of worship to Dewi Sri (goddess of fertility). In collective Islamic-era memory, the stone was believed to grind medicinal herbs from the Wali Songo tradition — and its hollow, which remains filled with clear water even in drought, is still used by villagers in healing rituals.",
-    photos: photos("b", "e", "a", "g"),
-    dimensions: { height: 50, width: 70, length: 70, estimated: true, note: "Diameter ±70 cm; central cavity holds water year-round." },
+    photos: [
+      { src: "/images/sites/watu-lumpang-sendangguwo/2.webp", angle: "Front view — mortar stone with wooden lid, draped in white cloth" },
+      { src: "/images/sites/watu-lumpang-sendangguwo/3.webp", angle: "Side view — companion stone, measured 1.26 m × 79 cm" },
+      { src: "/images/sites/watu-lumpang-sendangguwo/1.webp", angle: "Top-down detail — measuring the water-filled cavity" },
+      { src: "/images/sites/watu-lumpang-sendangguwo/4.webp", angle: "Wide view — carved stone fragment (3.59 m) at the punden" },
+    ],
+    dimensions: { height: 79, width: 126, length: 126, estimated: false, note: "Measured on site: 79 cm high, 1.26 m across; 47 cm across the top. Cavity holds water year-round. A carved stone fragment 3.59 m long × 29 cm high lies beside it." },
     research: {
       excavation:
         "No excavation; the punden mound is a protected sacred space. The stone sits exposed among the roots of an old bolu tree.",
       fieldResearch:
-        "Measured the stone's visible dimensions and the depth of the central cavity, and documented the permanent water pool inside the hollow.",
+        "On-site measurement: the main stone stands 79 cm high and 1.26 m across (47 cm across the top); the central cavity was measured with a tape and documented holding a permanent pool of water. A carved stone fragment 3.59 m long × 29 cm high was recorded beside it.",
       interview:
         "Village elders explained the stone's role in healing rituals and its association with Wali Songo herbal traditions; it is cleaned communally on sacred days.",
       analysis:
         "Form and cavity are typical of Classical-era watu lumpang used for grain processing and Dewi Sri veneration, later reinterpreted within Javanese-Islamic ritual practice.",
     },
     community: { name: "Punden Sendangguwo Caretaker", role: "Local community hub", phone: "+62 812-0000-0003" },
-    credits: [TEAM_CREDIT, BPK_REF, "Interview: Sendangguwo village elders (2026)"],
+    credits: ["Field photography & measurements: Class X-8 Research Team, SMA Negeri 5 Semarang (2026)", BPK_REF, "Interview: Sendangguwo village elders (2026)"],
     brt: {
       corridor: "Corridor 2 (Terboyo – Sisemut)",
       nearestStop: "Halte Tembalang / Undip",
@@ -395,40 +400,40 @@ export const teamMembers = [
   {
     id: 1,
     name: "Endrytta Azra Ghaisani Firzanah",
-    role: "Co-Founder · Field Researcher & Historical Content",
+    role: "Project Coordinator · Web Engineer",
     school: "SMA Negeri 5 Semarang",
     portfolio:
-      "On-site documentation of Semarang's ODCB sites and author of the historical narratives presented on this portal.",
+      "Coordinates the team's operational workflow so every project phase runs systematically, and helps build and optimise the website's technical features for digital ODCB documentation.",
     photo: "/images/team/endrytta.webp",
     contact: { email: "endryttaazra@gmail.com", instagram: "@ndrytta" },
   },
   {
     id: 2,
     name: "Ratu Breanna Andranetta Angel",
-    role: "Co-Founder · Research & Interview Lead",
+    role: "Researcher · Content Manager",
     school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Led interviews with site caretakers and local communities, turning oral history into verified site records.",
+      "Collects, reviews and compiles historical and cultural data on Semarang's ODCB to ensure accuracy, and shapes the storytelling and educational content across the website and social media.",
     photo: "/images/team/ratu.webp",
     contact: { email: "andranetta0407@gmail.com", instagram: "@andranettaangel" },
   },
   {
     id: 3,
     name: "Roroayu Amyra Jasmine",
-    role: "Co-Founder · Mapping & Data Analysis",
+    role: "Partnership Coordinator · Networking Coordinator",
     school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Coordinate verification, site measurements, and data analysis behind the interactive map and measurement tools.",
+      "Builds partnerships with institutions, communities and schools to extend the project's reach, and leads public relations, presentations and public engagement through effective speaking and diplomacy.",
     photo: "/images/team/roroayu.webp",
     contact: { email: "amyrajsmn@gmail.com", instagram: "@amyrajsmn_" },
   },
   {
     id: 4,
     name: "Starla Venuzuela Maharany",
-    role: "Co-Founder · Design & Media Curation",
+    role: "Project Leader · Web Developer",
     school: "SMA Negeri 5 Semarang",
     portfolio:
-      "Visual direction of the portal, photo curation across multiple angles, and public-awareness storytelling.",
+      "Leads the team's overall workflow and project strategy so every ODCB documentation stage runs smoothly and on time, and designs and builds the main website platform for documenting and publishing Semarang's ODCB data.",
     photo: "/images/team/starla.webp",
     contact: { email: "sherryn.berlin@gmail.com", instagram: "@blairwaldorf.star" },
   },

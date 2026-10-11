@@ -56,10 +56,10 @@ export const Navigation = () => {
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-serif font-bold text-lg sm:text-xl text-[#5B1212] tracking-tight">
-              ODCB Explorers Semarang
+              Path-Finder
             </span>
-            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#8C6D1F]">
-              Ancient Sites Portal · SMA N 5 Semarang
+            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-[#8C6D1F] max-w-[260px] sm:max-w-none">
+              Web-Based Archaeological Navigation System for Temple Sites in Semarang City
             </span>
           </span>
         </a>
