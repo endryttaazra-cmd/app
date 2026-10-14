@@ -220,7 +220,12 @@ export const sites = [
       "A massive dark-grey andesite lingga (30–45 cm visible), weathered by over a millennium of outdoor exposure. Its anatomical divisions have blurred, yet it stands firmly as a vertical maesan at Ngaliyan's hilltop cemetery.",
     significance:
       "Formerly a Hindu-Siva religious symbol of divinity and fertility, its placement in West Semarang's highlands likely marked a sacred agricultural boundary or belonged to a small temple that collapsed — later assimilated into a venerated communal cemetery.",
-    photos: photos("d", "b", "c", "a"),
+    photos: [
+      { src: "/images/sites/lingga-giriloyo-ngaliyan/4.webp", angle: "Front view — paired lingga headstones beside a tiled grave" },
+      { src: "/images/sites/lingga-giriloyo-ngaliyan/3.webp", angle: "Side view — weathered andesite lingga at the cemetery edge" },
+      { src: "/images/sites/lingga-giriloyo-ngaliyan/2.webp", angle: "Top-down detail — faceted shaft and carved base" },
+      { src: "/images/sites/lingga-giriloyo-ngaliyan/1.webp", angle: "Wide view — two linggas along the moss-covered grave border" },
+    ],
     dimensions: { height: 38, width: 18, length: 18, estimated: true, note: "30–45 cm visible above ground." },
     research: {
       excavation:
@@ -233,7 +238,7 @@ export const sites = [
         "Highland placement in West Semarang suggests a sacred agricultural boundary or remnant of a collapsed minor shrine later absorbed into a communal cemetery.",
     },
     community: { name: "TPU Giriloyo Management", role: "Local community hub", phone: "0851 7329 6133" },
-    credits: [TEAM_CREDIT, BPK_REF, "Interview: TPU Giriloyo staff, Ngaliyan (2026)"],
+    credits: ["Field photography: SMAN 5 Semarang Research Team (18 Feb 2026)", BPK_REF, "Interview: TPU Giriloyo staff, Ngaliyan (2026)"],
     brt: {
       corridor: "Corridor 1 (Mangkang – Penggaron)",
       nearestStop: "Halte Ngaliyan",
@@ -333,7 +338,12 @@ export const sites = [
       "Unlike most heritage artefacts kept in museums, this exceptionally well-preserved yoni stands on the grounds of SMA Don Bosco. Measuring 78 cm high, 85 cm wide, and 130 cm long (including its spout), the yoni retains its complete body, intact spout, and finely detailed ornamental carvings — including a rare naga motif.",
     significance:
       "The kala-makara carving style unmistakably dates this yoni to the Majapahit era. Its multiple historical relocations reflect the common post-collapse practice where locals and new rulers moved sacred objects to protect them from war and natural disaster.",
-    photos: photos("d", "c", "g", "f"),
+    photos: [
+      { src: "/images/sites/yoni-don-bosco/1.webp", angle: "Front view — yoni on its tiered pedestal beside the school gate" },
+      { src: "/images/sites/yoni-don-bosco/2.webp", angle: "Side view — kala-makara carving supporting the spout" },
+      { src: "/images/sites/yoni-don-bosco/3.webp", angle: "Top-down detail — spout (cerat) and drainage channel" },
+      { src: "/images/sites/yoni-don-bosco/4.webp", angle: "Rear detail — naga motif carved beneath the spout" },
+    ],
     dimensions: { height: 78, width: 85, length: 130, estimated: false, note: "Length includes the spout (cerat)." },
     research: {
       excavation:
@@ -346,7 +356,7 @@ export const sites = [
         "Kala-makara carving style conclusively dates the yoni to the Majapahit era; its relocations mirror post-collapse practices of safeguarding sacred objects.",
     },
     community: { name: "SMA Don Bosco Semarang (School Office)", role: "Site custodian", phone: "0851 7329 6133" },
-    credits: [TEAM_CREDIT, BPK_REF, "Interview: SMA Don Bosco staff, Gajah Mungkur (2026)"],
+    credits: ["Field photography: SMAN 5 Semarang Research Team (16 Jan 2026)", BPK_REF, "Interview: SMA Don Bosco staff, Gajah Mungkur (2026)"],
     brt: {
       corridor: "Corridor 3 (Pelabuhan Tanjung Emas – Elizabeth)",
       nearestStop: "Halte Gajah Mungkur / RS Elizabeth",
