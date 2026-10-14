@@ -310,20 +310,25 @@ export const sites = [
       "At the heart of Sukolilo cemetery stands the venerated tomb of Kyai Sukolilo flanked by two graves built from candi stones. Scattered across the cemetery, numerous andesite linggas serve as grave markers alongside fragmented temple building stones.",
     significance:
       "The density of andesite lingga headstones combined with authentic candi masonry near Kyai Sukolilo's grave classifies this site as a Mataram-era temple complex that was later converted — the clearest evidence of adaptive reuse at urban scale in central Semarang.",
-    photos: photos("c", "a", "b", "e"),
-    dimensions: { height: 45, width: 20, length: 20, estimated: true, note: "Multiple linggas of varying size; representative specimen." },
+    photos: [
+      { src: "/images/sites/lingga-sukolilo-pleburan/4.webp", angle: "Front view — carved andesite stone (41 × 25 × 20 cm) beneath the old tree" },
+      { src: "/images/sites/lingga-sukolilo-pleburan/2.webp", angle: "Wide view — candi-stone grave (3.4 m) with lingga headstones" },
+      { src: "/images/sites/lingga-sukolilo-pleburan/1.webp", angle: "Top-down detail — small socketed stone (25 × 20 × 16 cm)" },
+      { src: "/images/sites/lingga-sukolilo-pleburan/3.webp", angle: "Detail — temple masonry fragment (27 × 22 cm) on measuring board" },
+    ],
+    dimensions: { height: 41, width: 25, length: 20, estimated: false, note: "Measured on site: carved stone 41 cm high × 25 cm wide × 20 cm deep. Candi-stone grave 3.4 m long; small socketed stone 25 × 20 × 16 cm; masonry fragment 27 × 22 × 13 cm." },
     research: {
       excavation:
         "No excavation; the cemetery is active. Candi building stones are visible reused in the construction of two graves beside Kyai Sukolilo's tomb.",
       fieldResearch:
-        "Mapped the distribution of lingga headstones and temple masonry fragments across the cemetery grounds.",
+        "Mapped the distribution of lingga headstones and temple masonry fragments across the cemetery. On-site measurements: carved stone 41 × 25 × 20 cm; the candi-stone grave spans 3.4 m; a small socketed stone measures 25 × 20 × 16 cm and a loose masonry fragment 27 × 22 × 13 cm.",
       interview:
         "The tomb's caretaker recounted the legend of Kyai Sukolilo and the long-standing presence of 'candi stones' in the cemetery.",
       analysis:
         "High density of linggas plus authentic candi masonry classifies Sukolilo as a converted Mataram-era temple complex — the strongest urban-scale adaptive-reuse evidence in central Semarang.",
     },
     community: { name: "Juru Kunci Makam Kyai Sukolilo", role: "Local community hub", phone: "0851 7329 6133" },
-    credits: [TEAM_CREDIT, BPK_REF, "Interview: Caretaker of Kyai Sukolilo tomb, Pleburan (2026)"],
+    credits: ["Field photography & measurements: SMAN 5 Semarang Research Team (2026)", BPK_REF, "Interview: Caretaker of Kyai Sukolilo tomb, Pleburan (2026)"],
     brt: {
       corridor: "Corridor 2 (Terboyo – Sisemut)",
       nearestStop: "Halte Pleburan / Undip Pleburan",
