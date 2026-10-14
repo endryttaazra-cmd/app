@@ -183,7 +183,12 @@ export const sites = [
       "Standing adjacent to the Watu Lumpang punden, this lingga continues the sacred-stone cluster of Sendangguwo. The andesite monolith shows pronounced natural wear and is now embedded upright in cemetery soil as a maesan. Local caretakers preserve it through gotong-royong tradition.",
     significance:
       "Together with the neighboring Watu Lumpang, this lingga demonstrates a layered sacred landscape — Hindu-Siva fertility worship in antiquity reinterpreted through Javanese-Islamic ancestor veneration, where the lingga's healing water hollow is still invoked today.",
-    photos: photos("a", "c", "d", "b"),
+    photos: [
+      { src: "/images/sites/lingga-makam-dukuh/4.webp", angle: "Wide view — the ancient grave amid modern headstones at Makam Dukuh" },
+      { src: "/images/sites/lingga-makam-dukuh/3.webp", angle: "Front view — carved andesite headstone with offering kendi" },
+      { src: "/images/sites/lingga-makam-dukuh/1.webp", angle: "Side view — stepped mouldings of the temple-stone headstone" },
+      { src: "/images/sites/lingga-makam-dukuh/2.webp", angle: "Top-down detail — measuring the grave slab & offering bowl" },
+    ],
     dimensions: { height: 40, width: 18, length: 18, estimated: true, note: "Visible portion only; base embedded in soil." },
     research: {
       excavation:
@@ -196,7 +201,7 @@ export const sites = [
         "Spatial proximity to the Watu Lumpang supports interpretation of Sendangguwo as a single layered sacred landscape spanning Hindu-Siva and Javanese-Islamic periods.",
     },
     community: { name: "Makam Dukuh Caretaker", role: "Local community hub", phone: "0851 7329 6133" },
-    credits: [TEAM_CREDIT, BPK_REF, "Interview: Dukuh cemetery caretakers (2026)"],
+    credits: ["Field photography: SMAN 5 Semarang Research Team (2026)", BPK_REF, "Interview: Dukuh cemetery caretakers (2026)"],
     brt: {
       corridor: "Corridor 2 (Terboyo – Sisemut)",
       nearestStop: "Halte Tembalang / Undip",
