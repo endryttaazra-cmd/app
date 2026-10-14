@@ -40,6 +40,7 @@ Interactive academic competition website by Class X-8 SMA N 5 Semarang on ancien
 
 ## Update (Jun 2026) — Real field photos
 - Team: 4 real founders (Endrytta Azra G.F., Ratu Breanna A.A., Roroayu Amyra Jasmine, Starla Venuzuela Maharany) with photos in `/public/images/team/*.webp`, real emails & Instagram handles. Roles/portfolio text are agent-written placeholders — user may refine. LinkedIn/age fields optional (hidden when absent).
+- Yoni Klentengsari: 4 user photos at `/public/images/sites/yoni-klentengsari-pedalangan/{1-4}.webp`. Remaining placeholder sites: 3 (Makam Dukuh, Sukolilo, Makam Dowo).
 - Yoni Don Bosco (16 Jan 2026) & Lingga Giriloyo (18 Feb 2026): 4 user photos each at `/public/images/sites/<id>/{1-4}.webp`. Remaining placeholder sites: 4 (Makam Dukuh, Klentengsari, Sukolilo, Makam Dowo).
 - Watu Lumpang Sendangguwo: 4 user photos at `/public/images/sites/watu-lumpang-sendangguwo/{1-4}.webp`; real measurements applied (79 cm H, 1.26 m across, 47 cm top; companion carved stone 3.59 m × 29 cm) → `dimensions.estimated=false`. Remaining placeholder sites: 6.
 - Branding (user edit): nav title "Path-Finder", tagline "Web-Based Archaeological Navigation System for Temple Sites in Semarang City". Team cards: "Student of SMAN 5 Semarang"; real roles — Endrytta: Project Coordinator · Web Engineer; Ratu: Researcher · Content Manager; Roroayu: Partnership Coordinator · Networking Coordinator; Starla: Project Leader · Web Developer.

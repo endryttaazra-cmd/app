@@ -263,7 +263,12 @@ export const sites = [
       "Within the courtyard of Masjid Al-Hudda (built 1987), beside the RW II community hall, stands a yoni without its lingga together with the structural base of a statue (lapik arca). An official plaque reads 'Preservation of the Historical Candi Klentengsari Stones — November 30, 2017.' Local residents still place offerings beneath the large tree that shelters the yoni.",
     significance:
       "The square-shaped andesite yoni — typical of Javanese variants versus India's round form — functioned as the pedestal for a (now-missing) portable lingga (linggacala). It symbolizes pertiwi/predana (the feminine, earth), while the adjacent arca pedestal confirms a lost deity statue once stood here. A classic Hindu-Buddhist cosmic-union site.",
-    photos: photos("f", "g", "a", "d"),
+    photos: [
+      { src: "/images/sites/yoni-klentengsari-pedalangan/4.webp", angle: "Front view — tiered yoni with the arca pedestal behind, during measurement" },
+      { src: "/images/sites/yoni-klentengsari-pedalangan/3.webp", angle: "Side view — moulded profile of the yoni body" },
+      { src: "/images/sites/yoni-klentengsari-pedalangan/2.webp", angle: "Top-down detail — empty square lingga socket" },
+      { src: "/images/sites/yoni-klentengsari-pedalangan/1.webp", angle: "Arca pedestal (lapik arca) — round statue base on a square plinth" },
+    ],
     dimensions: { height: 55, width: 65, length: 65, estimated: true, note: "Square Javanese-type yoni; lingga missing." },
     research: {
       excavation:
@@ -276,7 +281,7 @@ export const sites = [
         "The square yoni and lapik arca indicate a former Hindu-Buddhist shrine with a portable lingga and deity statue — a cosmic-union (lingga-yoni) site now preserved within an Islamic community space.",
     },
     community: { name: "Takmir Masjid Al-Hudda / RW II Pedalangan", role: "Local community hub", phone: "0851 7329 6133" },
-    credits: [TEAM_CREDIT, BPK_REF, "Plaque: Preservation of Candi Klentengsari Stones (30 Nov 2017)"],
+    credits: ["Field photography: SMAN 5 Semarang Research Team (2026)", BPK_REF, "Plaque: Preservation of Candi Klentengsari Stones (30 Nov 2017)"],
     brt: {
       corridor: "Corridor 6 (Undip Tembalang – Unnes)",
       nearestStop: "Halte Pedalangan / Banyumanik",
