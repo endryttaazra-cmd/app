@@ -8,22 +8,9 @@
 //  - research    : excavation, fieldResearch, interview, analysis (text blocks)
 //  - community   : local caretaker / community hub + phone (tel: link)
 //  - credits     : photo sources & data references
+//  Photos live in /public/images/sites/<site-id>/N.webp
 // ============================================================
 
-const IMG = {
-  a: "https://images.unsplash.com/photo-1771414092846-5fe6dbdfc34e?crop=entropy&cs=srgb&fm=jpg&q=85",
-  b: "https://images.pexels.com/photos/5505491/pexels-photo-5505491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  c: "https://images.pexels.com/photos/36663386/pexels-photo-36663386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  d: "https://images.unsplash.com/photo-1636356727028-daa240ad0d23?crop=entropy&cs=srgb&fm=jpg&q=85",
-  e: "https://images.unsplash.com/photo-1781080853093-91883e58fe83?crop=entropy&cs=srgb&fm=jpg&q=85",
-  f: "https://images.unsplash.com/photo-1715704170964-fbd0a6ff3e2a?crop=entropy&cs=srgb&fm=jpg&q=85",
-  g: "https://images.unsplash.com/photo-1625639385016-1c2eca2af763?crop=entropy&cs=srgb&fm=jpg&q=85",
-};
-
-const ANGLES = ["Front view", "Side view (left)", "Rear view", "Top-down detail"];
-const photos = (...keys) => keys.map((k, i) => ({ src: IMG[k], angle: ANGLES[i] }));
-
-const TEAM_CREDIT = "Field photography: SMAN 5 Semarang Research Team (2026)";
 const BPK_REF = "Reference: BPK Wilayah X Jawa Tengah — ODCB inventory & field survey notes";
 
 export const siteCategories = [
@@ -396,7 +383,12 @@ export const sites = [
       "A sacred complex set within residential surroundings, Makam Dowo preserves two ancient graves inside a pendopo pavilion. Visitors ascend stone steps to reach two andesite relics draped in white cloth: a Majapahit-era headstone bearing the distinctive sun-motif carving, and a repurposed lingga serving as a second grave marker.",
     significance:
       "The sun-motif headstone is a strong Majapahit cultural indicator, while the adjacent lingga confirms long-term stratification of belief at the site. Village elders Mbah Nawawi and Mbah Asy'hari rest here; the white cloth tradition reflects local respect for the deceased, and the site remains an active pilgrimage destination.",
-    photos: photos("g", "e", "a", "c"),
+    photos: [
+      { src: "/images/sites/makam-dowo-sumurrejo/3.webp", angle: "Front view — Majapahit headstone with the sun-motif carving, inside the pendopo" },
+      { src: "/images/sites/makam-dowo-sumurrejo/4.webp", angle: "Detail — sun motif (Surya Majapahit) with white cloth lifted" },
+      { src: "/images/sites/makam-dowo-sumurrejo/1.webp", angle: "Side view — repurposed lingga with incised petal motifs on the second grave" },
+      { src: "/images/sites/makam-dowo-sumurrejo/2.webp", angle: "Top-down detail — rounded lingga crown on the gravel-filled grave" },
+    ],
     dimensions: { height: 60, width: 25, length: 12, estimated: true, note: "Headstone measured over white cloth drape." },
     research: {
       excavation:
@@ -409,7 +401,7 @@ export const sites = [
         "The sun motif (surya Majapahit) is a strong Majapahit indicator; the paired lingga confirms long-term stratification of belief from Hindu-Buddhist to Islamic eras.",
     },
     community: { name: "Juru Kunci Makam Dowo, Sumurrejo", role: "Local community hub", phone: "0851 7329 6133" },
-    credits: [TEAM_CREDIT, BPK_REF, "Interview: Makam Dowo caretaker, Sumurrejo (2026)"],
+    credits: ["Field photography: SMAN 5 Semarang Research Team (17 Jan 2026)", BPK_REF, "Interview: Makam Dowo caretaker, Sumurrejo (2026)"],
     brt: {
       corridor: "Corridor 7 (Unnes – Balaikota)",
       nearestStop: "Halte Sumurrejo / Unnes",
