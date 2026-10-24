@@ -484,7 +484,7 @@ export const HeroMap = ({ selectedId, onSelect, onOpenFullDetail }) => {
               </MapContainer>
             </div>
             <p className="mt-3 text-center font-mono text-[11px] uppercase tracking-widest text-[#8C6D1F]">
-              Interactive Map · BRT corridors drawn when a site is selected
+              Interactive Map · BRT (Bus Rapid Transit — Trans Semarang) corridors drawn when a site is selected
             </p>
           </div>
         </div>

@@ -33,6 +33,9 @@ Interactive academic competition website by Class X-8 SMA N 5 Semarang on ancien
 - Map drawer "Full Site Details" now opens the modal directly
 - Placeholders still in use: photos (Unsplash/Pexels), community phone numbers (+62 812-0000-000X), estimated dimensions except Don Bosco yoni (78×85×130 cm measured)
 
+## Update (Jun 2026) — Site removal (user edit)
+- "Lingga Headstone at TPU Giriloyo" removed entirely from `sitesData.js` (and its photos folder). Catalog is now **8 sites**; map pins, AI copy ("eight sites"), ranking caption updated. Map caption expands BRT → "Bus Rapid Transit — Trans Semarang".
+
 ## Update (Jun 2026) — Community Reporting & cleanup
 - `components/ReportSection.jsx` (#report, before Footer): hotline **0851 7329 6133** (tel: + WhatsApp deep link with prefilled report text, optional GPS attach via LocationContext), 4-step guidance, Law 11/2010 note. Nav link "Report a Find".
 - All site `community.phone` → 0851 7329 6133. All "Class X-8" wording → "SMAN 5 Semarang" (institution).

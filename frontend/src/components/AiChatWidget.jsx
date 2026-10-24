@@ -68,7 +68,7 @@ export const AiChatWidget = () => {
             suggestions={SUGGESTIONS}
             placeholder="Ask about any ODCB site…"
             emptyTitle="Ask the Heritage Guide"
-            emptyText="I know all nine ODCB sites — their history, dimensions, research notes, and how to get there."
+            emptyText="I know all eight ODCB sites — their history, dimensions, research notes, and how to get there."
             testId="ai-chat"
             className="flex-1 min-h-0"
           />

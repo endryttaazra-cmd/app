@@ -157,7 +157,7 @@ export const MeasurementTool = ({ dimensions, siteName, siteId }) => {
             );
           })}
         </ul>
-        <p className="text-[9px] text-[#5A4A42] mt-1.5">Ranked tallest → shortest across all nine sites.</p>
+        <p className="text-[9px] text-[#5A4A42] mt-1.5">Ranked tallest → shortest across all eight sites.</p>
       </div>
     </div>
   );

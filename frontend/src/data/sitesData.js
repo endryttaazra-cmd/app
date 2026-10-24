@@ -197,48 +197,6 @@ export const sites = [
     },
   },
   {
-    id: "lingga-giriloyo-ngaliyan",
-    name: "Lingga Headstone at TPU Giriloyo",
-    classification: "ODCB — Repurposed Lingga Headstone",
-    category: "lingga",
-    era: "8th–10th century CE",
-    century: "8-10",
-    kingdom: "Mataram Kuno (Classical Central Java)",
-    coordinates: { lat: -6.99158, lng: 110.34419 },
-    address:
-      "TPU Giriloyo, Jl. Prof. Dr. Hamka, Tambakaji, Ngaliyan District, Semarang City, Central Java 50181",
-    locationNote: "Verified location — accessible public cemetery.",
-    history:
-      "A massive dark-grey andesite lingga (30–45 cm visible), weathered by over a millennium of outdoor exposure. Its anatomical divisions have blurred, yet it stands firmly as a vertical maesan at Ngaliyan's hilltop cemetery.",
-    significance:
-      "Formerly a Hindu-Siva religious symbol of divinity and fertility, its placement in West Semarang's highlands likely marked a sacred agricultural boundary or belonged to a small temple that collapsed — later assimilated into a venerated communal cemetery.",
-    photos: [
-      { src: "/images/sites/lingga-giriloyo-ngaliyan/4.webp", angle: "Front view — paired lingga headstones beside a tiled grave" },
-      { src: "/images/sites/lingga-giriloyo-ngaliyan/3.webp", angle: "Side view — weathered andesite lingga at the cemetery edge" },
-      { src: "/images/sites/lingga-giriloyo-ngaliyan/2.webp", angle: "Top-down detail — faceted shaft and carved base" },
-      { src: "/images/sites/lingga-giriloyo-ngaliyan/1.webp", angle: "Wide view — two linggas along the moss-covered grave border" },
-    ],
-    dimensions: { height: 38, width: 18, length: 18, estimated: true, note: "30–45 cm visible above ground." },
-    research: {
-      excavation:
-        "No excavation; surface documentation only inside the public cemetery.",
-      fieldResearch:
-        "Recorded the dark-grey andesite material, blurred anatomical divisions, and hilltop setting of TPU Giriloyo.",
-      interview:
-        "Cemetery staff noted the stone predates all surrounding graves and is treated as a 'pusaka' (heirloom) marker.",
-      analysis:
-        "Highland placement in West Semarang suggests a sacred agricultural boundary or remnant of a collapsed minor shrine later absorbed into a communal cemetery.",
-    },
-    community: { name: "TPU Giriloyo Management", role: "Local community hub", phone: "0851 7329 6133" },
-    credits: ["Field photography: SMAN 5 Semarang Research Team (18 Feb 2026)", BPK_REF, "Interview: TPU Giriloyo staff, Ngaliyan (2026)"],
-    brt: {
-      corridor: "Corridor 1 (Mangkang – Penggaron)",
-      nearestStop: "Halte Ngaliyan",
-      walkDistance: "±500 m to TPU Giriloyo",
-      fare: "IDR 3,500 (public) / IDR 1,000 (student)",
-    },
-  },
-  {
     id: "yoni-klentengsari-pedalangan",
     name: "Yoni & Arca Pedestal at Masjid Al-Hudda Klentengsari",
     classification: "ODCB — Yoni without Lingga + Statue Pedestal",
